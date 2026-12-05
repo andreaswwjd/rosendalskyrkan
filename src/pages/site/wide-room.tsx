@@ -23,10 +23,10 @@ const SAGE = "#cdd8c1";
 const BUTTER = "#ead9a0";
 
 const people: TeamPerson[] = [
-  { id: "amara", name: "Amara Okafor", pronouns: "she/her", role: "Founder, LCSW", tags: [ "anxiety", "identity" ], photo: <Img photo={ h.trAmara } />, bio: <><p>Amara started Wide Room in 2019 after ten years in community mental health. She works with adults who feel they have to leave part of themselves at the door.</p><p>She sees clients in Brooklyn on Tuesdays and Thursdays, and online the rest of the week.</p></> },
-  { id: "dana", name: "Dana Whitfield", pronouns: "she/they", role: "Therapist, LMFT", tags: [ "couples", "identity" ], photo: <Img photo={ h.trDana } />, bio: <><p>Dana works with couples and polycules on trust, conflict and the conversations that keep getting put off.</p><p>Sessions in person or online, evenings included.</p></> },
-  { id: "lucia", name: "Lucía Herrera", pronouns: "she/her", role: "Therapist, LMHC", tags: [ "anxiety", "grief" ], photo: <Img photo={ h.trLucia } />, bio: <><p>Lucía helps people with anxiety, panic and grief, in English and Spanish.</p><p>She uses ACT and EMDR, and leads the Tuesday grief group.</p></> },
-  { id: "nia", name: "Nia Campbell", pronouns: "she/her", role: "Therapist, LCSW", tags: [ "identity", "anxiety" ], photo: <Img photo={ h.trNia } />, bio: <><p>Nia works with Black and queer adults on identity, family and burnout.</p><p>Online only, across New York and New Jersey.</p></> },
+  { id: "amara", name: "David Midhages ", pronouns: "she/her", role: "SITTER I ROSENDAL STYRELSE", tags: [ "anxiety", "identity" ], photo: <Img photo={ h.trAmara } />, bio: <><p>Amara started Wide Room in 2019 after ten years in community mental health. She works with adults who feel they have to leave part of themselves at the door.</p><p>She sees clients in Brooklyn on Tuesdays and Thursdays, and online the rest of the week.</p></> },
+  { id: "dana", name: "Christoffer Abrahamsson", pronouns: "she/they", role: "PRÄST, LÖTENKYRKAN", tags: [ "couples", "identity" ], photo: <Img photo={ h.trDana } />, bio: <><p>Dana works with couples and polycules on trust, conflict and the conversations that keep getting put off.</p><p>Sessions in person or online, evenings included.</p></> },
+  { id: "lucia", name: "Stefan Holmström", pronouns: "she/her", role: "PENSIONÄR, EFS", tags: [ "anxiety", "grief" ], photo: <Img photo={ h.trLucia } />, bio: <><p>Lucía helps people with anxiety, panic and grief, in English and Spanish.</p><p>She uses ACT and EMDR, and leads the Tuesday grief group.</p></> },
+  { id: "nia", name: "Marcus Apelthun ", pronouns: "she/her", role: "PRÄST, LÖTENKYRKAN", tags: [ "identity", "anxiety" ], photo: <Img photo={ h.trNia } />, bio: <><p>Nia works with Black and queer adults on identity, family and burnout.</p><p>Online only, across New York and New Jersey.</p></> },
   { id: "rosa", name: "Rosa Lindgren", pronouns: "they/them", role: "Associate therapist, LMSW", tags: [ "couples", "grief" ], photo: <Img photo={ h.trRosa } />, bio: <><p>Rosa sees individuals and couples through big changes: a move, a breakup, a loss.</p><p>Lower fees, supervised by Amara.</p></> },
   { id: "maya", name: "Maya Patel", pronouns: "she/her", role: "Therapist, PsyD", tags: [ "anxiety" ], photo: <Img photo={ h.trMaya } />, bio: <><p>Maya specialises in OCD and anxiety, using exposure work at a pace you agree to.</p><p>In person in Brooklyn on Mondays and Fridays.</p></> },
   { id: "jo", name: "Jo Adebayo", pronouns: "they/them", role: "Group facilitator, LMSW", tags: [ "identity", "grief" ], photo: <Img photo={ h.trJo } />, bio: <><p>Jo runs the practice's groups: the Thursday identity group and the monthly grief circle.</p><p>Groups meet in Brooklyn, with one online group each season.</p></> }
@@ -35,9 +35,9 @@ const people: TeamPerson[] = [
 const linked = ( list: TeamPerson[] ) => list.map( person => ( { ...person, href: `/team#${ person.id }` } ) );
 
 const quotes = [
-  { id: "a", text: "For the first time I didn’t have to explain who I am before we could start.", who: "Client, individual therapy" },
-  { id: "b", text: "We came in barely talking. Six months later we argue like people who like each other.", who: "Clients, couples therapy" },
-  { id: "c", text: "The Thursday group is the one hour of the week I don’t move.", who: "Member, identity group" }
+  { id: "a", text: "”Denna gemenskap var verkligen ett Guds svar på bön för mig! ”", who: "NYINFLYTTAD I ROSENDAL" },
+  { id: "b", text: "”Första samlingen satt jag tyst. Nu ett halvår senare längtar jag till varje träff.”", who: "KRISTEN SEDAN 2 ÅR" },
+  { id: "c", text: "”Måndagskvällen är den veckoaktivitet jag aldrig flyttar.”", who: "MEDLEM, BIBELSTUDIEGRUPPEN" }
 ];
 
 const sessions = [
@@ -75,22 +75,22 @@ export const siteContent: SiteContent = {
   pack: wideRoom,
   layout: "margin",
   header: {
-    name: "Wide Room",
+    name: "RKG",
     home: "/",
-    start: [ { label: "Team", href: "/team" }, { label: "Offerings", href: "/offerings" }, { label: "About", href: "/about" } ],
-    end: [ { label: "Book a call", href: "/contact" } ]
+    start: [ { label: "Program", href: "/team" }, { label: "Hitta gemenskap", href: "/offerings" }, { label: "Om oss", href: "/about" } ],
+    end: [ { label: "Kontakt", href: "/contact" } ]
   },
   hero: (
     <BreathingHero
-      title="Room to be all of you"
-      lede="Therapy with clinicians who share your experience, in Brooklyn and online, often within a week."
-      action={ <span className="flex flex-wrap gap-x-6 gap-y-2"><TextLink href={ "/contact" }>Book a free first call →</TextLink></span> }
+      title="Rosendals Kristna Gemenskap"
+      lede="Dela livet, erfarenheter och tron tillsammans, i Rosendal och online, varje vecka. "
+      action={ <span className="flex flex-wrap gap-x-6 gap-y-2"><TextLink href={ "/contact" }>Kom på en av våra samlingar →</TextLink></span> }
       media={ <Img photo={ h.trTwoWomen } /> }
     />
   ),
   footer: {
-    contact: { label: "Start here", text: "Book a free first call", action: <TextLink href={ "/contact" }>Book a call</TextLink> },
-    address: { label: "Practice / Brooklyn", lines: [ "Wide Room Therapy", "214 Atlantic Avenue, Floor 3", "Brooklyn, NY 11201" ], action: <TextLink href="mailto:hello@wideroom.example">hello@wideroom.example</TextLink> },
+    contact: { label: "Gör så här:", text: "Kom till en av våra gudstjänster", action: <TextLink href={ "/contact" }>Hör av dig till vår kontaktansvarig</TextLink> },
+    address: { label: "Svenska kyrkan / EFS", lines: [ "Rosendals Kristna Gemenskap", "Torgny Segerstedts Allé 48 , Våning 4", "75644 Uppsala" ], action: <TextLink href="mailto:hej@rosendals.example">hej@rosendals.example</TextLink> },
     photos: [ <Img key="0" photo={ h.trArmchair } />, <Img key="1" photo={ h.trLivingRoom } />, <Img key="2" photo={ h.trBlueChair } /> ],
     social: <>{ [ [ "X", "https://twitter.com/Lovable" ], [ "Discord", "https://discord.com/invite/lovable-dev" ], [ "Reddit", "https://reddit.com/r/lovable" ], [ "YouTube", "https://www.youtube.com/@lovable" ], [ "LinkedIn", "https://www.linkedin.com/company/lovable-dev/" ] ].map( ( [ label, href ] ) => <TextLink key={ href } href={ href }>{ label }</TextLink> ) }</>,
     copyright: "© Wide Room Therapy, 2026"
@@ -100,21 +100,21 @@ export const siteContent: SiteContent = {
       <EmblemBand
         ground={ MOSS }
         ink={ OAT }
-        title="A small practice, a wide door"
-        lede="Individual, couples and group therapy for queer, trans and BIPOC adults, and anyone who felt they had to shrink."
-        links={ [ { label: "See individual therapy", href: "/offerings" }, { label: "See couples therapy", href: "/offerings" }, { label: "See groups", href: "/offerings" } ] }
+        title="En liten gemenskap, med en öppen dörr"
+        lede="Ensamstående, pensionär eller barnfamilj? Om du har en nyfunnen kristen tro är du särskilt varmt välkommen. Hos oss är vi är många som kommit till tro i vuxen ålder och vi tror du kommer känna dig som hemma."
+        links={ [ { label: "Hör av dig på WhatsApp", href: "/offerings" }, { label: "Kom på våra bibelstudier", href: "/offerings" }, { label: "Gudstjänster", href: "/offerings" } ] }
       />
-      <SplitBlock variant="full" ground={ PEACH } ink={ MOSS } text="Individual therapy" media={ <Img photo={ h.trTalk } /> } action={ <TextLink href={ "/offerings" } underline="hover">How it works →</TextLink> } />
-      <SplitBlock variant="full" side="right" ground={ SAGE } ink={ MOSS } text="Couples and relationships" media={ <Img photo={ h.trCouple } /> } action={ <TextLink href={ "/offerings" } underline="hover">How it works →</TextLink> } />
-      <SplitBlock variant="full" ground={ BUTTER } ink={ MOSS } text="Groups" media={ <Img photo={ h.trGroup } /> } action={ <TextLink href={ "/offerings" } underline="hover">This season’s groups →</TextLink> } />
+      <SplitBlock variant="full" ground={ PEACH } ink={ MOSS } text="Individuell bikt och förbön" media={ <Img photo={ h.trTalk } /> } action={ <TextLink href={ "/offerings" } underline="hover">Prata med en präst →</TextLink> } />
+      <SplitBlock variant="full" side="right" ground={ SAGE } ink={ MOSS } text="Äktenskaps-kurs" media={ <Img photo={ h.trCouple } /> } action={ <TextLink href={ "/offerings" } underline="hover">Bygg en stabil grund →</TextLink> } />
+      <SplitBlock variant="full" ground={ BUTTER } ink={ MOSS } text="Bibelstudier" media={ <Img photo={ h.trGroup } /> } action={ <TextLink href={ "/offerings" } underline="hover">Läs bibeln med oss →</TextLink> } />
       <TeamGrid
-        title="Our care team"
-        intro="Seven clinicians, most of whom share the communities they work with."
-        action={ <TextLink href={ "/team" } underline="hover">Meet the whole team →</TextLink> }
+        title="Ledningen"
+        intro="Med stöd från Lötenkyrkan och Svenska kyrkan i Gottsunda är visionen en kristen gudstjänstfirande gemenskap i Rosendal."
+        action={ <TextLink href={ "/team" } underline="hover">Bekanta dig med oss →</TextLink> }
         people={ linked( people.slice( 0, 4 ) ) }
       />
-      <QuoteRow label="What clients say" size="display" quotes={ quotes } />
-      <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="In person in Brooklyn" media={ <Img photo={ h.trArmchair } /> } action={ <TextLink href={ "/contact" } underline="hover">214 Atlantic Avenue →</TextLink> } />
+      <QuoteRow label="VAD BETYDER RKG FÖR DIG?" size="display" quotes={ quotes } />
+      <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="Besök oss" media={ <Img photo={ h.trArmchair } /> } action={ <TextLink href={ "/contact" } underline="hover">Torgny Segerstedts Allé 48 →</TextLink> } />
     </>
   ),
   pages: {
