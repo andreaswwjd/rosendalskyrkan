@@ -70,12 +70,12 @@ const fees = [
 ];
 
 export const siteContent: SiteContent = {
-  name: "therapist",
-  title: "Therapist",
+  name: "rosendalskyrkan",
+  title: "Rosendalskyrkan",
   pack: wideRoom,
   layout: "margin",
   header: {
-    name: "RKG",
+    name: "Rosendalskyrkan",
     home: "/",
     start: [ { label: "Program", href: "/team" }, { label: "Hitta gemenskap", href: "/offerings" }, { label: "Om oss", href: "/about" } ],
     end: [ { label: "Kontakt", href: "/contact" } ]
@@ -83,6 +83,7 @@ export const siteContent: SiteContent = {
   hero: (
     <BreathingHero
       title="Rosendals Kristna Gemenskap"
+      className="em"
       lede="Dela livet, erfarenheter och tron tillsammans, i Rosendal och online, varje vecka. "
       action={ <span className="flex flex-wrap gap-x-6 gap-y-2"><TextLink href={ "/contact" }>Kom på en av våra samlingar →</TextLink></span> }
       media={ <Img photo={ h.trTwoWomen } /> }
@@ -113,7 +114,7 @@ export const siteContent: SiteContent = {
         action={ <TextLink href={ "/team" } underline="hover">Bekanta dig med oss →</TextLink> }
         people={ linked( people.slice( 0, 4 ) ) }
       />
-      <QuoteRow label="VAD BETYDER RKG FÖR DIG?" size="display" quotes={ quotes } />
+      <QuoteRow label="VAD BETYDER KYRKAN I ROSENDAL FÖR DIG?" size="display" quotes={ quotes } />
       <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="Besök oss" media={ <Img photo={ h.trArmchair } /> } action={ <TextLink href={ "/contact" } underline="hover">Torgny Segerstedts Allé 48 →</TextLink> } />
     </>
   ),

@@ -19,6 +19,12 @@ export function sitePackVars(pack: SitePack): Record<string, string> {
     "--base-font-size": `${t.basePx}px`,
     "--max-page-width": t.maxPageWidth,
 
+    "--em-font-family": t.roles.em.family,
+    "--em-font-weight": String(t.roles.em.weight),
+    "--em-font-line-height": t.roles.em.lineHeight,
+    "--em-font-letter-spacing": t.roles.em.letterSpacing,
+    "--em-font-text-transform": t.roles.em.textTransform,
+
     "--heading-font-family": t.roles.heading.family,
     "--heading-font-weight": String(t.roles.heading.weight),
     "--heading-font-line-height": t.roles.heading.lineHeight,

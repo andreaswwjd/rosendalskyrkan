@@ -15,6 +15,7 @@ export interface Typeset {
   basePx: number;
   maxPageWidth: string;
   roles: {
+    em: FontRole;
     heading: FontRole;
     body: FontRole;
     meta: FontRole;

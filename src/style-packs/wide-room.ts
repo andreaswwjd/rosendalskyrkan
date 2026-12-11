@@ -38,14 +38,15 @@ export const wideRoom: SitePack = {
     "name": "coconat-apfel-grotezk",
     "category": "mixed",
     "basePx": 16,
-    "maxPageWidth": "1440px",
+    "maxPageWidth": "1100px",
     "roles": {
-      "heading": { "family": "Coconat", "url": null, "weight": 400, "lineHeight": "1.06em", "letterSpacing": "-0.01em", "textTransform": "none" },
+      "em": { "family": "Coconat", "url": null, "weight": 400, "lineHeight": "1.06em", "letterSpacing": "-0.01em", "textTransform": "none" },
+      "heading": { "family": "DM Sans", "url": null, "weight": 500, "lineHeight": "1.06em", "letterSpacing": "-0.01em", "textTransform": "none" },
       "body": { "family": "Apfel Grotezk", "url": null, "weight": 400, "lineHeight": "1.4em", "letterSpacing": "0em", "textTransform": "none" },
       "meta": { "family": "Apfel Grotezk", "url": null, "weight": 500, "lineHeight": "1.3em", "letterSpacing": "0.06em", "textTransform": "uppercase" }
     },
     "scale": {
-      "heading1": 6.1,
+      "heading1": 5.1,
       "heading2": 4.24,
       "heading3": 2.39,
       "heading4": 1.75,

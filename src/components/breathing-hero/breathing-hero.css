@@ -6,6 +6,10 @@
   --hero-height: 82svh;
 }
 
+.breathing-hero.em h1 {
+  font-family: var(--em-font-family);
+}
+
 .breathing-hero-media {
   min-block-size: 62svh;
   margin-inline: var( --grid-margin );
