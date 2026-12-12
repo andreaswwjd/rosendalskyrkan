@@ -6,6 +6,7 @@ import { playStateOf, useSequence } from '@/components/sequence/use-sequence';
 import { cn } from '@/lib/utils';
 
 export interface SiteFooterProps {
+  variant?: 'evangelieboken';
   contact: { label: ReactNode; text: ReactNode; action?: ReactNode };
   address: { label: ReactNode; lines: ReactNode[]; action?: ReactNode };
   photos: ReactNode[];

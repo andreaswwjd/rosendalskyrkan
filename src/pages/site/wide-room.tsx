@@ -88,11 +88,12 @@ export const siteContent: SiteContent = {
       title="Rosendals Kristna Gemenskap"
       className="em"
       lede="Dela livet, erfarenheter och tron tillsammans, i Rosendal, varje vecka. "
-      action={ <span className="flex flex-wrap gap-x-6 gap-y-2"><TextLink href={ "/contact" }>Hör av dig till oss →</TextLink></span> }
+      action={ <span className="flex flex-wrap gap-x-6 gap-y-2"><TextLink href={ "/about" }>Läs mer om Rosendalskyrkan →</TextLink></span> }
       media={ <Img photo={ h.cafe } /> }
     />
   ),
   footer: {
+    variant: "evangelieboken",
     // contact: { label: "Nyfiken på bibeln?", text: "Välkommen på Bibelsällskapets bibelkurs om nya översättningen.", action: <TextLink href={ "/bibelkurs" }>Anmäl dig eller dyk bara upp</TextLink> },
     contact: { label: "Ta kontakt", text: "Kontakta oss!", action: <TextLink href={ "/contact" }>Hör av dig till oss →</TextLink> },
     address: { label: "Svenska kyrkan / EFS", lines: [ "Rosendalskyrkan" ], action: <TextLink href="mailto:hej@rosendalskyrkan.se">hej@rosendalskyrkan.se</TextLink> },
@@ -125,9 +126,9 @@ export const siteContent: SiteContent = {
         action={ <><TextLink href={ "https://alphasverige.se/the-marriage-course/" } underline="hover">Vad är Äktenskapsalpha? →</TextLink> <br/> <TextLink href={ "/contact" } underline="hover">Kontakt →</TextLink></> }
       />
       <SplitBlock variant="full" ground={ BUTTER } ink={ MOSS } text="Bryta bröd tillsammans"
-        byline={ <p>Vår längtan är att så småningom kunna ha gudstjänster tillsammans. Mer info kommer.</p> }
+        byline={ <p>Vår längtan är att så småningom kunna ha kvällsmässor och vardagskvälls-gudsjtjänster tillsammans. Mer info kommer.</p> }
         media={ <Img photo={ h.oblat } /> }
-        action={ <TextLink href={ "/contact" } underline="hover">Prata med en präst →</TextLink> }
+        action={ <TextLink href={ "/contact" } underline="hover">Prata med en av våra präster →</TextLink> }
       />
       <TeamGrid
         title="Ledningen"
@@ -167,8 +168,8 @@ export const siteContent: SiteContent = {
         <>
           <BreathingHero
             size="page"
-            title="Läs Nya Testamentet med oss!"
-            lede="Välkommen på Bibelsällskapets bibelkurs om nya översättningen. Vi träffas måndagar med start 25 januari. Alla är välkomna oavsett tro eller tidigare kunskaper! "
+            title="Läs nya översättningen med oss!"
+            lede="En ny översättning av nya testamentet är här och vi vill välkomna dig på bibelkurs om nya översättningen. Vi kommer utgå ifrån nytt material från Bibelsällskapet och träffas måndagar med start 25 januari. Alla är välkomna oavsett tro eller tidigare kunskaper! "
             // action={ <TextLink href={ "/contact" }>Frågor och anmälan →</TextLink> }
             media={ <Img photo={ h.nt26Bok } /> }
           />
@@ -228,7 +229,7 @@ export const siteContent: SiteContent = {
           <BreathingHero
             size="page"
             title="Finns det en kyrka i Rosendal? "
-            lede={ <p>Om du har varit i Rosendal så kanske du har lagt märke till att det inte finns nån kyrkbyggnad.
+            lede={ <p>Om du har varit i Rosendal så kanske du har lagt märke till att det inte finns någon kyrkbyggnad.
             Med stöd från Svenska kyrkan i Gottsunda och Lötenkyrkan har däremot en liten gemenskap vuxit fram.<br/><br/>
             Vi samlas just nu i en föreningslokal på Grindstugegatan och längtar efter att så småningom starta <b>öppen förskola</b>, <b>bibelkurs</b> och en <b>gudstjänstfirande gemenskap</b>.<br/><br/>
             Är du nyfiken på kristen tro, eller har du nyss upptäckt en tro? Då är du extra välkommen. Hos oss är vi många som funnit en tro i vuxen ålder och vi tror att du kommer trivas bra med oss.

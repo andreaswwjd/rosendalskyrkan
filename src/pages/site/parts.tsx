@@ -5,6 +5,7 @@ import { useLayoutEffect } from "react";
 
 import type { SiteFooterProps } from "@/components/site-footer/site-footer";
 import { SiteFooter } from "@/components/site-footer/site-footer";
+import { EvangeliebokenFooter } from "@/components/site-footer/evangelieboken-footer";
 import type { SiteHeaderProps } from "@/components/site-header/site-header";
 import { SiteHeader } from "@/components/site-header/site-header";
 import { Reveal } from "@/lib/animations/reveal";
@@ -41,7 +42,9 @@ export function SiteTemplate( { name, pack, header, footer, layout = "margin", c
     <div className={ cn( "themed-type site-template min-h-screen bg-background text-foreground", `site-template-${ name }`, `layout-${ layout }` ) }>
       <SiteHeader overlay { ...header } />
       <main>{ children }</main>
-      { footer && <SiteFooter { ...footer } /> }
+      { footer && (footer.variant === "evangelieboken"
+        ? <EvangeliebokenFooter { ...footer } />
+        : <SiteFooter { ...footer } />) }
     </div>
   );
 }
