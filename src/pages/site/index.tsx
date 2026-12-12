@@ -20,7 +20,11 @@ export function SitePage() {
     return <NotFound />;
   }
   return (
-    <SiteTemplate name="wide-room" pack={ site.pack } layout={ site.layout } header={ site.header } footer={ site.footer }>
+    <SiteTemplate name="wide-room" pack={ site.pack }
+      layout={ site.layout }
+      header={ site.header }
+      footer={ site.footer }
+    >
       { subpage ? subpage.content : <>{ site.hero }{ site.after }</> }
     </SiteTemplate>
   );
