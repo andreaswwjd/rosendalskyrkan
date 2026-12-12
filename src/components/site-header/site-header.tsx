@@ -18,6 +18,7 @@ export interface SiteHeaderLink {
 
 export interface SiteHeaderProps {
   name: string;
+  logo?: string;
   home?: string;
   start?: SiteHeaderLink[];
   end?: SiteHeaderLink[];
@@ -27,6 +28,24 @@ export interface SiteHeaderProps {
   sheetFoot?: ReactNode;
   sheetEnter?: 'fade' | 'wipe';
   className?: string;
+}
+
+function BrandLink( { name, logo, home, centered = false }: { name: string; logo?: string; home: string; centered?: boolean } ) {
+  return (
+    <TextLink
+      href={ home }
+      underline="hover"
+      aria-label={ name }
+      className={ cn(
+        'shrink-0 whitespace-nowrap',
+        centered && 'lg:absolute lg:left-1/2 lg:-translate-x-1/2',
+        logo ? 'border-0 bg-background px-2 py-1 hover:opacity-80' :
+          'type-brand text-small [font-family:var(--font-heading)] [font-weight:var(--font-heading-weight)]'
+      ) }
+    >
+      { logo ? <img src={ logo } alt="" className="block h-7 w-auto max-w-[42vw] object-contain sm:h-9" /> : name }
+    </TextLink>
+  );
 }
 
 function MenuSheet( { name, links, ground, foot, enter }: { name: string; links: SiteHeaderLink[]; ground: string; foot?: ReactNode; enter: 'fade' | 'wipe' } ) {
@@ -65,7 +84,7 @@ function isTransparent( colour: string ): boolean {
   return colour === 'transparent' || /rgba\(.*,\s*0\)$/.test( colour );
 }
 
-export function SiteHeader( { name, home = '/', start = [], end = [], overlay = false, menu = 'bar', sheetGround = 'var(--color-accent)', sheetFoot, sheetEnter = 'fade', className = '' }: SiteHeaderProps ) {
+export function SiteHeader( { name, logo, home = '/', start = [], end = [], overlay = false, menu = 'bar', sheetGround = 'var(--color-accent)', sheetFoot, sheetEnter = 'fade', className = '' }: SiteHeaderProps ) {
   const ref = useRef<HTMLElement>( null );
   const [ under, setUnder ] = useState<Under>( { kind: 'page' } );
 
@@ -131,7 +150,7 @@ export function SiteHeader( { name, home = '/', start = [], end = [], overlay = 
   if ( menu === 'sheet' ) {
     return (
       <header ref={ ref } style={ solid } data-over-media={ under.kind === 'media' ? 'true' : undefined } className={ headerClass }>
-        <TextLink href={ home } underline="hover" className="type-brand whitespace-nowrap text-small">{ name }</TextLink>
+        <BrandLink name={ name } logo={ logo } home={ home } />
         <MenuSheet name={ name } links={ [ ...start, ...end ] } ground={ sheetGround } foot={ sheetFoot } enter={ sheetEnter } />
       </header>
     );
@@ -154,16 +173,7 @@ export function SiteHeader( { name, home = '/', start = [], end = [], overlay = 
       <nav className="hidden gap-5 lg:flex" aria-label="Primary">
         { start.map( link => <TextLink key={ link.href } href={ link.href } underline="hover">{ link.label }</TextLink> ) }
       </nav>
-      <TextLink
-        href={ home }
-        underline="hover"
-        className={ cn(
-          'type-brand whitespace-nowrap text-small [font-family:var(--font-heading)] [font-weight:var(--font-heading-weight)]',
-          'lg:absolute lg:left-1/2 lg:-translate-x-1/2'
-        ) }
-      >
-        { name }
-      </TextLink>
+      <BrandLink name={ name } logo={ logo } home={ home } centered />
       <div className="flex items-center gap-5">
         <nav className="flex gap-5" aria-label="Secondary">
           { end.map( link => <TextLink key={ link.href } href={ link.href } underline="hover">{ link.label }</TextLink> ) }

@@ -73,10 +73,11 @@ export const siteContent: SiteContent = {
   layout: "margin",
   header: {
     name: "Rosendalskyrkan",
+    logo: h.logoColor.src,
     home: "/",
     start: [
       { label: "Om oss", href: "/about" },
-      // { label: "Program", href: "/team" },
+      // { label: "Ledning", href: "/team" },
       { label: "Bibelkurs", href: "/bibelkurs" },
     ],
     end: [
