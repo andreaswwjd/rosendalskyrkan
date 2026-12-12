@@ -23,13 +23,10 @@ const SAGE = "#cdd8c1";
 const BUTTER = "#ead9a0";
 
 const people: TeamPerson[] = [
-  { id: "amara", name: "David Midhages ", pronouns: "she/her", role: "SITTER I ROSENDAL STYRELSE", tags: [ "anxiety", "identity" ], photo: <Img photo={ h.trAmara } />, bio: <><p>Amara started Wide Room in 2019 after ten years in community mental health. She works with adults who feel they have to leave part of themselves at the door.</p><p>She sees clients in Brooklyn on Tuesdays and Thursdays, and online the rest of the week.</p></> },
-  { id: "dana", name: "Christoffer Abrahamsson", pronouns: "she/they", role: "PRÄST, LÖTENKYRKAN", tags: [ "couples", "identity" ], photo: <Img photo={ h.trDana } />, bio: <><p>Dana works with couples and polycules on trust, conflict and the conversations that keep getting put off.</p><p>Sessions in person or online, evenings included.</p></> },
-  { id: "lucia", name: "Stefan Holmström", pronouns: "she/her", role: "PENSIONÄR, EFS", tags: [ "anxiety", "grief" ], photo: <Img photo={ h.trLucia } />, bio: <><p>Lucía helps people with anxiety, panic and grief, in English and Spanish.</p><p>She uses ACT and EMDR, and leads the Tuesday grief group.</p></> },
-  { id: "nia", name: "Marcus Apelthun ", pronouns: "she/her", role: "PRÄST, LÖTENKYRKAN", tags: [ "identity", "anxiety" ], photo: <Img photo={ h.trNia } />, bio: <><p>Nia works with Black and queer adults on identity, family and burnout.</p><p>Online only, across New York and New Jersey.</p></> },
-  { id: "rosa", name: "Rosa Lindgren", pronouns: "they/them", role: "Associate therapist, LMSW", tags: [ "couples", "grief" ], photo: <Img photo={ h.trRosa } />, bio: <><p>Rosa sees individuals and couples through big changes: a move, a breakup, a loss.</p><p>Lower fees, supervised by Amara.</p></> },
-  { id: "maya", name: "Maya Patel", pronouns: "she/her", role: "Therapist, PsyD", tags: [ "anxiety" ], photo: <Img photo={ h.trMaya } />, bio: <><p>Maya specialises in OCD and anxiety, using exposure work at a pace you agree to.</p><p>In person in Brooklyn on Mondays and Fridays.</p></> },
-  { id: "jo", name: "Jo Adebayo", pronouns: "they/them", role: "Group facilitator, LMSW", tags: [ "identity", "grief" ], photo: <Img photo={ h.trJo } />, bio: <><p>Jo runs the practice's groups: the Thursday identity group and the monthly grief circle.</p><p>Groups meet in Brooklyn, with one online group each season.</p></> }
+  { id: "david", name: "David Midhages", pronouns: "ledamot", role: "SITTER I ROSENDAL STYRELSE", tags: [ ], photo: <Img photo={ h.DavidMidhages } />, bio: <><p>Yrke och bakgrund: Han arbetar som BIM-samordnare, projektör inom husbyggnad och utbildningsledare. Han har tidigare studerat BIM och digital projektsamordning på Nackademin i Solna och arbetat på Tengbom.</p><p>Plats: Bor i Rosendal.</p></> },
+  { id: "christoffer", name: "Christoffer Abrahamsson", pronouns: "präst", role: "PRÄST, LÖTENKYRKAN", tags: [ ], photo: <Img photo={ h.ChristofferAbrahamsson } />, bio: <><p>Christoffer Abrahamsson är en svensk präst och författare som tjänstgör i Lötenkyrkan i Uppsala. Han är verksam inom Svenska kyrkan och EFS (Gamla Uppsala församling) och är bland annat uppmärksammad för sina böcker om andlighet och skärmfrihet.</p></> },
+  { id: "stefam", name: "Stefan Holmström", pronouns: "präst", role: "PENSIONÄR, EFS", tags: [  ], photo: <Img photo={ h.StefanHolmström } />, bio: <><p>Karl Stefan Holmström, född 25 september 1952 i Resteröds församling, är en svensk präst i Svenska kyrkan som är mest känd för sin tid som missionsföreståndare för Evangeliska fosterlandsstiftelsen (EFS) mellan 2009 och 2017.</p></> },
+  // { id: "marcus", name: "Marcus Apelthun", pronouns: "präst", role: "PRÄST, LÖTENKYRKAN", tags: [  ], photo: <Img photo={ h.MarcusApelthun } />, bio: <><p></p></> },
 ];
 
 const linked = ( list: TeamPerson[] ) => list.map( person => ( { ...person, href: `/team#${ person.id }` } ) );
@@ -77,23 +74,29 @@ export const siteContent: SiteContent = {
   header: {
     name: "Rosendalskyrkan",
     home: "/",
-    start: [ { label: "Program", href: "/team" }, { label: "Hitta gemenskap", href: "/offerings" }, { label: "Om oss", href: "/about" } ],
-    end: [ { label: "Kontakt", href: "/contact" } ]
+    start: [
+      { label: "Om oss", href: "/about" },
+      // { label: "Program", href: "/team" },
+      { label: "Bibelkurs", href: "/bibelkurs" },
+    ],
+    end: [
+      { label: "Kontakt", href: "/contact" }
+    ]
   },
   hero: (
     <BreathingHero
       title="Rosendals Kristna Gemenskap"
       className="em"
-      lede="Dela livet, erfarenheter och tron tillsammans, i Rosendal och online, varje vecka. "
-      action={ <span className="flex flex-wrap gap-x-6 gap-y-2"><TextLink href={ "/contact" }>Kom på en av våra samlingar →</TextLink></span> }
-      media={ <Img photo={ h.trTwoWomen } /> }
+      lede="Dela livet, erfarenheter och tron tillsammans, i Rosendal, varje vecka. "
+      action={ <span className="flex flex-wrap gap-x-6 gap-y-2"><TextLink href={ "/contact" }>Hör av dig till oss →</TextLink></span> }
+      media={ <Img photo={ h.cafe } /> }
     />
   ),
   footer: {
-    contact: { label: "Gör så här:", text: "Kom till en av våra gudstjänster", action: <TextLink href={ "/contact" }>Hör av dig till vår kontaktansvarig</TextLink> },
-    address: { label: "Svenska kyrkan / EFS", lines: [ "Rosendals Kristna Gemenskap", "Torgny Segerstedts Allé 48 , Våning 4", "75644 Uppsala" ], action: <TextLink href="mailto:hej@rosendals.example">hej@rosendals.example</TextLink> },
+    contact: { label: "Nyfiken på bibeln?", text: "Välkommen på Bibelsällskapets bibelkurs om nya översättningen.", action: <TextLink href={ "/bibelkurs" }>Anmäl dig eller dyk bara upp</TextLink> },
+    address: { label: "Svenska kyrkan / EFS", lines: [ "Rosendalskyrkan", "", "" ], action: <TextLink href="mailto:hej@rosendalskyrkan.se">hej@rosendalskyrkan.se</TextLink> },
     photos: [ <Img key="0" photo={ h.trArmchair } />, <Img key="1" photo={ h.trLivingRoom } />, <Img key="2" photo={ h.trBlueChair } /> ],
-    social: <>{ [ [ "X", "https://twitter.com/Lovable" ], [ "Discord", "https://discord.com/invite/lovable-dev" ], [ "Reddit", "https://reddit.com/r/lovable" ], [ "YouTube", "https://www.youtube.com/@lovable" ], [ "LinkedIn", "https://www.linkedin.com/company/lovable-dev/" ] ].map( ( [ label, href ] ) => <TextLink key={ href } href={ href }>{ label }</TextLink> ) }</>,
+    social: <>{ [ [ "Facebook", "https://www.facebook.com/share/g/19gPwbZLhQ" ], [ "WhatsApp", "https://chat.whatsapp.com/H6rtCHlXhSy8Y2xgOI8Q7Y?mode=gi_t" ],  ].map( ( [ label, href ] ) => <TextLink key={ href } href={ href }>{ label }</TextLink> ) }</>,
     copyright: "© Wide Room Therapy, 2026"
   },
   after: (
@@ -102,12 +105,24 @@ export const siteContent: SiteContent = {
         ground={ MOSS }
         ink={ OAT }
         title="En liten gemenskap, med en öppen dörr"
-        lede="Ensamstående, pensionär eller barnfamilj? Om du har en nyfunnen kristen tro är du särskilt varmt välkommen. Hos oss är vi är många som kommit till tro i vuxen ålder och vi tror du kommer känna dig som hemma."
-        links={ [ { label: "Hör av dig på WhatsApp", href: "/offerings" }, { label: "Kom på våra bibelstudier", href: "/offerings" }, { label: "Gudstjänster", href: "/offerings" } ] }
+        lede="Är du nyfiken på kristen tro, eller har du nyss upptäckt en tro? Då är du extra välkommen. Hos oss är vi många som funnit en tro i vuxen ålder och vi vill att du också ska trivas med oss."
+        links={ [ { label: "Hör av dig på WhatsApp", href: "/contact" }, { label: "Läs bibeln med oss", href: "/bibelkurs" } ] }
       />
-      <SplitBlock variant="full" ground={ PEACH } ink={ MOSS } text="Individuell bikt och förbön" media={ <Img photo={ h.trTalk } /> } action={ <TextLink href={ "/offerings" } underline="hover">Prata med en präst →</TextLink> } />
-      <SplitBlock variant="full" side="right" ground={ SAGE } ink={ MOSS } text="Äktenskaps-kurs" media={ <Img photo={ h.trCouple } /> } action={ <TextLink href={ "/offerings" } underline="hover">Bygg en stabil grund →</TextLink> } />
-      <SplitBlock variant="full" ground={ BUTTER } ink={ MOSS } text="Bibelstudier" media={ <Img photo={ h.trGroup } /> } action={ <TextLink href={ "/offerings" } underline="hover">Läs bibeln med oss →</TextLink> } />
+      <SplitBlock variant="full" ground={ PEACH } ink={ MOSS } text="Bibelkurs"
+        byline={ <p>Välkommen på Bibelsällskapets bibelkurs om nya översättningen. </p> }
+        action={ <TextLink href={ "/bibelkurs" } underline="hover">Läs bibeln med oss →</TextLink> }
+        media={ <Img photo={ h.nt26Bok } /> }
+      />
+      <SplitBlock variant="full" side="right" ground={ SAGE } ink={ MOSS } text="Äktenskapskurs"
+        byline={ <p>Är du och din partner intresserad så gör en intresseanmälan så hoppas vi kunna starta igång detta i mån av intresse. </p> }
+        media={ <Img photo={ h.trCouple } /> }
+        action={ <><TextLink href={ "https://alphasverige.se/the-marriage-course/" } underline="hover">Vad är Äktenskapsalpha? →</TextLink> <br/> <TextLink href={ "/contact" } underline="hover">Kontakt →</TextLink></> }
+      />
+      <SplitBlock variant="full" ground={ BUTTER } ink={ MOSS } text="Bryta bröd tillsammans"
+        byline={ <p>Vår längtan är att så småningom kunna ha gudstjänster tillsammans. Mer info kommer.</p> }
+        media={ <Img photo={ h.oblat } /> }
+        action={ <TextLink href={ "/contact" } underline="hover">Prata med en präst →</TextLink> }
+      />
       <TeamGrid
         title="Ledningen"
         intro="Med stöd från Lötenkyrkan och Svenska kyrkan i Gottsunda är visionen en kristen gudstjänstfirande gemenskap i Rosendal."
@@ -120,19 +135,19 @@ export const siteContent: SiteContent = {
   ),
   pages: {
     team: {
-      title: "Team",
+      title: "Ledning",
       content: (
         <>
         <BreathingHero
           size="page"
-          title="Our care team"
-          lede="Seven therapists and group facilitators who honour every part of who you are."
-          action={ <TextLink href={ "/contact" }>Book a free first call →</TextLink> }
+          title="Möt några ur vår ledningsgrupp"
+          // lede=""
+          // action={ <TextLink href={ "/contact" }>Ta kontakt →</TextLink> }
           media={ <Img photo={ h.trNotes } /> }
         />
         <TeamGrid
-          title="Find the right person"
-          intro="Every clinician, in their own words."
+          title="Ledningsgrupp"
+          intro="Kontakta gärna oss."
           people={ people }
           bios="inline"
           bookHref={ "/contact" }
@@ -140,52 +155,56 @@ export const siteContent: SiteContent = {
         </>
       )
     },
-    offerings: {
-      title: "Offerings",
+    bibelkurs: {
+      title: "Bibelkurs",
       content: (
         <>
           <BreathingHero
             size="page"
-            title="Ways to work with us"
-            lede="Weekly sessions, couples work, groups and workshops, and every first call is free."
-            action={ <TextLink href={ "/contact" }>Book a free first call →</TextLink> }
-            media={ <Img photo={ h.trSupport } /> }
+            title="Läs Nya Testamentet med oss!"
+            lede="Välkommen på Bibelsällskapets bibelkurs om nya översättningen. Vi träffas måndagar med start 25 januari. Alla är välkomna oavsett tro eller tidigare kunskaper! "
+            action={ <TextLink href={ "/contact" }>Frågor och anmälan →</TextLink> }
+            media={ <Img photo={ h.nt26Bok } /> }
           />
-          <MenuList groups={ sessions } note="Fees are per session. Ask about the sliding scale on your first call." />
-          <ValueColumns
+          {/* <MenuList groups={ sessions } note="Fees are per session. Ask about the sliding scale on your first call." /> */}
+          {/* <ValueColumns
             title="Why people choose us"
             values={ [
               { id: "matched", title: "Matched, not assigned", text: <p>A first call with a real person, who matches you with the clinician who fits, not whoever has a gap.</p>, ground: PEACH },
               { id: "affordable", title: "Within reach", text: <p>A third of our hours are on a sliding scale, and we are in network with Aetna and Cigna.</p>, ground: SAGE },
               { id: "near", title: "Near and online", text: <p>A quiet room on Atlantic Avenue, or a private video link anywhere in New York and New Jersey.</p>, ground: BUTTER }
             ] }
-          />
-          <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="“I stopped rehearsing before each session”" media={ <Img photo={ h.trDiscuss } /> } action={ <span className="text-meta">Client, individual therapy</span> } />
-          <MenuList groups={ questions } />
-          <SplitBlock variant="full" ground={ SAGE } ink={ MOSS } text="Not sure where to start?" media={ <Img photo={ h.trSmile } /> } action={ <TextLink href={ "/contact" } underline="hover">Book a free first call →</TextLink> } />
+          /> */}
+          {/* <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="“I stopped rehearsing before each session”" media={ <Img photo={ h.trDiscuss } /> } action={ <span className="text-meta">Client, individual therapy</span> } /> */}
+          {/* <MenuList groups={ questions } /> */}
+          {/* <SplitBlock variant="full" ground={ SAGE } ink={ MOSS } text="Not sure where to start?" media={ <Img photo={ h.trSmile } /> } action={ <TextLink href={ "/contact" } underline="hover">Book a free first call →</TextLink> } /> */}
         </>
       )
     },
     about: {
-      title: "About",
+      title: "Om oss",
       content: (
         <>
           <BreathingHero
             size="page"
-            title="About the practice"
-            lede="Wide Room opened in 2019 with one room, and seven clinicians now see two hundred people a week."
-            action={ <TextLink href={ "/team" }>Meet the team →</TextLink> }
+            title="Finns det en kyrka i Rosendal? "
+            lede={ <p>Om du har varit i Rosendal så kanske du har lagt märke till att det inte finns nån kyrkbyggnad.
+            Med stöd från Svenska kyrkan i Gottsunda och Lötenkyrkan har däremot en liten gemenskap vuxit fram.<br/><br/>
+            Vi samlas just nu i en föreningslokal på Grindstugegatan och längtar efter att så småningom starta <b>öppen förskola</b>, <b>bibelkurs</b> och en <b>gudstjänstfirande gemenskap</b>.<br/><br/>
+            Är du nyfiken på kristen tro, eller har du nyss upptäckt en tro? Då är du extra välkommen. Hos oss är vi många som funnit en tro i vuxen ålder och vi tror att du kommer trivas bra med oss.
+            </p> }
+            action={ <TextLink href={ "/contact" }>Ta kontakt →</TextLink> }
             media={ <Img photo={ h.trSofa } /> }
           />
-          <EmblemBand ground={ MOSS } ink={ OAT } title="Bring every part of you" />
-          <ValueColumns
-            title="What we hold to"
+          <EmblemBand ground={ MOSS } ink={ OAT } title="Kom som du är!" />
+          {/* <ValueColumns
+            title="Värderingar"
             values={ [
               { id: "slow", title: "Slow", text: <p>We go at your pace, and nobody is rushed toward a diagnosis or a deadline.</p>, ground: PEACH },
               { id: "seen", title: "Seen", text: <p>Most of our clinicians share the communities they work with, so you start from understanding, not explaining.</p>, ground: SAGE },
               { id: "open", title: "Open", text: <p>A third of our hours are on a sliding scale, because good care shouldn’t depend on your job.</p>, ground: BUTTER }
             ] }
-          />
+          /> */}
           <TeamGrid title="Who leads the practice" people={ linked( people.slice( 0, 4 ) ) } />
           <QuoteRow label="In their words" size="display" quotes={ quotes } />
           <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="Amara Okafor, founder" media={ <Img photo={ h.trAmara } /> } action={ <TextLink href={ "/team" } underline="hover">Meet the team →</TextLink> } />
@@ -193,19 +212,20 @@ export const siteContent: SiteContent = {
       )
     },
     contact: {
-      title: "Contact",
+      title: "Kontakt",
       content: (
         <>
           <ContactDetails
-            title="Book a free first call"
-            media={ <Img photo={ h.trLivingRoom } /> }
+            title="Hör av dig!"
+            media={ <Img photo={ h.bordGemenskap } /> }
             rows={ [
-              { id: "call", label: "A first call", content: <><p>Fifteen minutes, free, on the phone or by video. Tell us a little about what you are looking for and we will match you with someone on the team.</p><ContactDetailsForm subject="First call" /></> },
-              { id: "visit", label: "Visit", content: <><p>214 Atlantic Avenue, Floor 3, Brooklyn, NY 11201. Step-free, with a quiet waiting room.</p><p>Monday to Friday, 8:00 to 20:00. Saturday, 9:00 to 14:00.</p></> },
-              { id: "crisis", label: "In a crisis", content: <><p>We are not an emergency service. If you are in danger, call or text 988, or go to your nearest emergency room.</p></> }
+              { id: "mail", label: "Mail", content: <><p>Vill du prata med en präst kan du höra av dig till Christoffer Abrahamsson på: <TextLink href="mailto:christoffer.abrahamsson@svenskakyrkan.se">christoffer.abrahamsson@svenskakyrkan.se</TextLink></p></> },
+              { id: "whatsapp", label: "WhatsApp", content: <p>Du kan också gå in och ställa dina funderingar i vår frågechat: <TextLink href="https://chat.whatsapp.com/H6rtCHlXhSy8Y2xgOI8Q7Y?mode=gi_t">Rosendalskyrkans WhatsApp-frågechat</TextLink></p> },
+              { id: "facebook", label: "Facebook", content: <p>Se också vår facebook grupp: <TextLink href="https://www.facebook.com/share/g/19gPwbZLhQ">Rosendalskyrkans facebook-grupp</TextLink></p> },
+              { id: "call", label: "Kontaktformulär", content: <><p>Fyll i formuläret och berätta lite vem du är och vad du längtar efter så återkommer vi till dig så snart vi kan.</p><ContactDetailsForm subject="First call" /></> },
             ] }
           />
-          <MenuList groups={ fees } note="We are in network with Aetna and Cigna. Everyone else gets a receipt for out-of-network claims." />
+          {/* <MenuList groups={ fees } note="We are in network with Aetna and Cigna. Everyone else gets a receipt for out-of-network claims." /> */}
         </>
       )
     }

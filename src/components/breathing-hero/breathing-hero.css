@@ -1,5 +1,5 @@
 .breathing-hero {
-  --hero-height: 100svh;
+  --hero-height: 95svh;
 }
 
 .breathing-hero[data-size="page"] {

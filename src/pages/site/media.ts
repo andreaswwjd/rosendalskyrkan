@@ -17,6 +17,18 @@ import trSupportPhoto from "@/assets/therapist/trSupport.webp";
 import trDiscussPhoto from "@/assets/therapist/trDiscuss.webp";
 import trSmilePhoto from "@/assets/therapist/trSmile.webp";
 import trSofaPhoto from "@/assets/therapist/trSofa.webp";
+import bibelsamtalPhoto from "@/assets/rosendal/bibelsamtal.png";
+import kyrkorumPhoto from "@/assets/rosendal/kyrkorum.png";
+import bordGemenskapPhoto from "@/assets/rosendal/bord_gemenskap.png";
+import cafePhoto from "@/assets/rosendal/cafe.png";
+import nt26BokPhoto from "@/assets/rosendal/nt26_bok.png";
+import oblatPhoto from "@/assets/rosendal/oblat.png";
+import logoBlackPhote from "@/assets/rosendal/logo/logo_black.png";
+import logoColorPhote from "@/assets/rosendal/logo/logo_color.png";
+import ChristofferAbrahamssonPhoto from "@/assets/rosendal/ledning/Christoffer_Abrahamsson.jpg";
+import StefanHolmströmPhoto from "@/assets/rosendal/ledning/Stefan_Holmström.jpeg";
+import DavidMidhagesPhoto from "@/assets/rosendal/ledning/David_Midhages.jpeg";
+import MarcusApelthunPhoto from "@/assets/rosendal/ledning/Marcus_Apelthun.jpg";
 
 export interface SitePhoto {
   src: string;
@@ -44,4 +56,16 @@ export const home = {
   trDiscuss: { src: trDiscussPhoto, alt: "A client explaining something to his therapist across a low table" },
   trSmile: { src: trSmilePhoto, alt: "A man laughing with his counsellor during a session" },
   trSofa: { src: trSofaPhoto, alt: "A sofa with cushions and a soft armchair in a calm room" },
+  bibelsamtal: { src: bibelsamtalPhoto, alt: "Three people discussing an open Bible over coffee" },
+  kyrkorum: { src: kyrkorumPhoto, alt: "A modern looking room for church services with pews and a altar" },
+  bordGemenskap: { src: bordGemenskapPhoto, alt: "Two people talking over coffee at a table" },
+  cafe: { src: cafePhoto, alt: "Three people discussing open Bibles around a café table" },
+  nt26Bok: { src: nt26BokPhoto, alt: "A hand holding a red New Testament book" },
+  oblat: { src: oblatPhoto, alt: "A person holding a communion wafer above a bowl of wafers" },
+  ChristofferAbrahamsson: { src: ChristofferAbrahamssonPhoto, alt: "Christoffer Abrahamsson, präst i Lötenkyrkan" },
+  StefanHolmström: { src: StefanHolmströmPhoto, alt: "Stefan Holmström, pensionerad präst" },
+  DavidMidhages: { src: DavidMidhagesPhoto, alt: "David Midhages" },
+  MarcusApelthun: { src: MarcusApelthunPhoto, alt: "Marcus Apelthun" },
+  logoBlack: { src: logoBlackPhote, alt: "Rosendalskyrkan logo" },
+  logoColor: { src: logoColorPhote, alt: "Rosendalskyrkan logo" },
 } satisfies Record<string, SitePhoto>;
