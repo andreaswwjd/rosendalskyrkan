@@ -2,7 +2,7 @@ import { TextLink } from "@/components/base/text-link";
 import { BreathingHero } from "@/components/breathing-hero/breathing-hero";
 import { ContactDetails } from "@/components/contact-details/contact-details";
 import { ContactDetailsForm } from "@/components/contact-details/contact-details-form";
-import { EmblemBand } from "@/components/emblem-band/emblem-band";
+import { EmblemBand, Doorway } from "@/components/emblem-band/emblem-band";
 import { MenuList } from "@/components/menu-list/menu-list";
 import { QuoteRow } from "@/components/quote-row/quote-row";
 import { SplitBlock } from "@/components/split-block/split-block";
@@ -25,7 +25,7 @@ const BUTTER = "#ead9a0";
 const people: TeamPerson[] = [
   { id: "david", name: "David Midhages", pronouns: "ledamot", role: "SITTER I ROSENDAL STYRELSE", tags: [ ], photo: <Img photo={ h.DavidMidhages } />, bio: <><p>Yrke och bakgrund: Han arbetar som BIM-samordnare, projektör inom husbyggnad och utbildningsledare. Han har tidigare studerat BIM och digital projektsamordning på Nackademin i Solna och arbetat på Tengbom.</p><p>Plats: Bor i Rosendal.</p></> },
   { id: "christoffer", name: "Christoffer Abrahamsson", pronouns: "präst", role: "PRÄST, LÖTENKYRKAN", tags: [ ], photo: <Img photo={ h.ChristofferAbrahamsson } />, bio: <><p>Christoffer Abrahamsson är en svensk präst och författare som tjänstgör i Lötenkyrkan i Uppsala. Han är verksam inom Svenska kyrkan och EFS (Gamla Uppsala församling) och är bland annat uppmärksammad för sina böcker om andlighet och skärmfrihet.</p></> },
-  { id: "stefam", name: "Stefan Holmström", pronouns: "präst", role: "PENSIONÄR, EFS", tags: [  ], photo: <Img photo={ h.StefanHolmström } />, bio: <><p>Karl Stefan Holmström, född 25 september 1952 i Resteröds församling, är en svensk präst i Svenska kyrkan som är mest känd för sin tid som missionsföreståndare för Evangeliska fosterlandsstiftelsen (EFS) mellan 2009 och 2017.</p></> },
+  { id: "stefan", name: "Stefan Holmström", pronouns: "präst", role: "PENSIONÄR, EFS", tags: [  ], photo: <Img photo={ h.StefanHolmstrom } />, bio: <><p>Karl Stefan Holmström, född 25 september 1952 i Resteröds församling, är en svensk präst i Svenska kyrkan som är mest känd för sin tid som missionsföreståndare för Evangeliska fosterlandsstiftelsen (EFS) mellan 2009 och 2017.</p></> },
   // { id: "marcus", name: "Marcus Apelthun", pronouns: "präst", role: "PRÄST, LÖTENKYRKAN", tags: [  ], photo: <Img photo={ h.MarcusApelthun } />, bio: <><p></p></> },
 ];
 
@@ -93,11 +93,17 @@ export const siteContent: SiteContent = {
     />
   ),
   footer: {
-    contact: { label: "Nyfiken på bibeln?", text: "Välkommen på Bibelsällskapets bibelkurs om nya översättningen.", action: <TextLink href={ "/bibelkurs" }>Anmäl dig eller dyk bara upp</TextLink> },
-    address: { label: "Svenska kyrkan / EFS", lines: [ "Rosendalskyrkan", "", "" ], action: <TextLink href="mailto:hej@rosendalskyrkan.se">hej@rosendalskyrkan.se</TextLink> },
-    photos: [ <Img key="0" photo={ h.trArmchair } />, <Img key="1" photo={ h.trLivingRoom } />, <Img key="2" photo={ h.trBlueChair } /> ],
+    // contact: { label: "Nyfiken på bibeln?", text: "Välkommen på Bibelsällskapets bibelkurs om nya översättningen.", action: <TextLink href={ "/bibelkurs" }>Anmäl dig eller dyk bara upp</TextLink> },
+    contact: { label: "Ta kontakt", text: "Kontakta oss!", action: <TextLink href={ "/contact" }>Hör av dig till oss →</TextLink> },
+    address: { label: "Svenska kyrkan / EFS", lines: [ "Rosendalskyrkan" ], action: <TextLink href="mailto:hej@rosendalskyrkan.se">hej@rosendalskyrkan.se</TextLink> },
+    photos: [
+      // <Img key="0" photo={ h.trArmchair } />,
+      // <Img key="1" photo={ h.trLivingRoom } />,
+      <Img key="1" photo={ h.bordGemenskap } />,
+      // <Img key="2" photo={ h.trBlueChair } />
+    ],
     social: <>{ [ [ "Facebook", "https://www.facebook.com/share/g/19gPwbZLhQ" ], [ "WhatsApp", "https://chat.whatsapp.com/H6rtCHlXhSy8Y2xgOI8Q7Y?mode=gi_t" ],  ].map( ( [ label, href ] ) => <TextLink key={ href } href={ href }>{ label }</TextLink> ) }</>,
-    copyright: "© Wide Room Therapy, 2026"
+    copyright: "© Rosendalskyrkan, 2026"
   },
   after: (
     <>
@@ -130,7 +136,7 @@ export const siteContent: SiteContent = {
         people={ linked( people.slice( 0, 4 ) ) }
       />
       <QuoteRow label="VAD BETYDER KYRKAN I ROSENDAL FÖR DIG?" size="display" quotes={ quotes } />
-      <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="Besök oss" media={ <Img photo={ h.trArmchair } /> } action={ <TextLink href={ "/contact" } underline="hover">Torgny Segerstedts Allé 48 →</TextLink> } />
+      {/* <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="Besök oss" media={ <Img photo={ h.trArmchair } /> } action={ <TextLink href={ "/contact" } underline="hover">Torgny Segerstedts Allé 48 →</TextLink> } /> */}
     </>
   ),
   pages: {
@@ -194,7 +200,8 @@ export const siteContent: SiteContent = {
             Är du nyfiken på kristen tro, eller har du nyss upptäckt en tro? Då är du extra välkommen. Hos oss är vi många som funnit en tro i vuxen ålder och vi tror att du kommer trivas bra med oss.
             </p> }
             action={ <TextLink href={ "/contact" }>Ta kontakt →</TextLink> }
-            media={ <Img photo={ h.trSofa } /> }
+            media={ <Img photo={ h.kyrka } /> }
+            // media={ <Img photo={ h.trSofa } /> }
           />
           <EmblemBand ground={ MOSS } ink={ OAT } title="Kom som du är!" />
           {/* <ValueColumns
@@ -205,9 +212,9 @@ export const siteContent: SiteContent = {
               { id: "open", title: "Open", text: <p>A third of our hours are on a sliding scale, because good care shouldn’t depend on your job.</p>, ground: BUTTER }
             ] }
           /> */}
-          <TeamGrid title="Who leads the practice" people={ linked( people.slice( 0, 4 ) ) } />
-          <QuoteRow label="In their words" size="display" quotes={ quotes } />
-          <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="Amara Okafor, founder" media={ <Img photo={ h.trAmara } /> } action={ <TextLink href={ "/team" } underline="hover">Meet the team →</TextLink> } />
+          <TeamGrid title="Ledningen" people={ linked( people.slice( 0, 4 ) ) } />
+          <QuoteRow label="Vad betyder Rosendalskyrkan för dig?" size="display" quotes={ quotes } />
+          {/* <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="Amara Okafor, founder" media={ <Img photo={ h.trAmara } /> } action={ <TextLink href={ "/team" } underline="hover">Meet the team →</TextLink> } /> */}
         </>
       )
     },
@@ -217,7 +224,11 @@ export const siteContent: SiteContent = {
         <>
           <ContactDetails
             title="Hör av dig!"
-            media={ <Img photo={ h.bordGemenskap } /> }
+            // media={
+            //     <div className="mx-auto aspect-[400/480] w-full max-w-[30rem] rounded-[18px] p-[4em]" style={ { backgroundColor: MOSS, color: OAT } }><Doorway /></div>
+            // }
+            // media={ <Img photo={ h.bordGemenskap } /> }
+            media={ <Img photo={ h.trLivingRoom } /> }
             rows={ [
               { id: "mail", label: "Mail", content: <><p>Vill du prata med en präst kan du höra av dig till Christoffer Abrahamsson på: <TextLink href="mailto:christoffer.abrahamsson@svenskakyrkan.se">christoffer.abrahamsson@svenskakyrkan.se</TextLink></p></> },
               { id: "whatsapp", label: "WhatsApp", content: <p>Du kan också gå in och ställa dina funderingar i vår frågechat: <TextLink href="https://chat.whatsapp.com/H6rtCHlXhSy8Y2xgOI8Q7Y?mode=gi_t">Rosendalskyrkans WhatsApp-frågechat</TextLink></p> },

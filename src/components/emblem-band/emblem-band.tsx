@@ -15,7 +15,7 @@ export interface EmblemBandProps {
   className?: string;
 }
 
-function Doorway() {
+export function Doorway() {
   return (
     <svg viewBox="0 0 400 480" className="emblem-band-doorway h-full w-full" fill="none" stroke="currentColor" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M60 460V200a140 140 0 0 1 280 0v260" />
