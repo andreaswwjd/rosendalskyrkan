@@ -26,7 +26,7 @@ function FullSplitBlock( { ground, media, side = 'left', text, byline, ink, acti
         <span aria-hidden="true" />
         <Reveal order={ 2 } className="flex flex-col gap-7">
           { text && <Reveal as="h2" variant="rise" className="m-0 text-h1 max-sm:text-h2">{ text }</Reveal> }
-          { byline && <Reveal as="p" variant="rise" className="text-left m-0 text-large max-w-[30ch]  px-[var(--grid-margin)]">{ byline }</Reveal> }
+          { byline && <Reveal as="p" variant="rise" className="text-left m-0 text-large max-w-[30ch]  px-[var(--grid-margin)] mx-auto">{ byline }</Reveal> }
         </Reveal>
         { action ? <Reveal order={ 2 } variant="rise">{ action }</Reveal> : <span aria-hidden="true" /> }
       </div>
@@ -49,7 +49,7 @@ export function SplitBlock( props: SplitBlockProps ) {
         <div className={ cn( 'flex aspect-[4/5] flex-col items-center justify-center gap-8 p-10 lg:aspect-auto', side === 'right' && 'lg:order-2' ) } style={ { backgroundColor: ground, color: ink } }>
           { shape && <Reveal order={ 2 } variant="rise" className="size-20">{ shape }</Reveal> }
           { text && <Reveal as="p" order={ 3 } variant="rise" className="type-heading m-0 max-w-[34rem] text-center text-h2">{ text }</Reveal> }
-          { byline && <Reveal as="em" order={ 4 } variant="rise" className="m-0 text-large max-w-[30ch]">{ byline }</Reveal> }
+          { byline && <Reveal as="p" order={ 4 } variant="rise" className="m-0 text-large max-w-[30ch] text-center">{ byline }</Reveal> }
         </div>
         <div className="relative aspect-[4/5] overflow-hidden lg:aspect-auto [&>img]:absolute [&>img]:inset-0 [&>img]:h-full [&>img]:w-full [&>img]:object-cover">{ media }</div>
       </Reveal>

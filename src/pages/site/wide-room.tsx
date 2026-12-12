@@ -37,23 +37,23 @@ const quotes = [
   { id: "c", text: "”Måndagskvällen är den veckoaktivitet jag aldrig flyttar.”", who: "MEDLEM, BIBELSTUDIEGRUPPEN" }
 ];
 
-const sessions = [
+const sessions_bibelkurs = [
   { id: "sessions", label: "Sessions", items: [
-    { id: "individual", name: "Individual therapy", price: "$180", text: "Fifty minutes, weekly or every other week, in Brooklyn or online. Most people start within a week." },
-    { id: "couples", name: "Couples and relationships", price: "$220", text: "Seventy-five minutes for couples and polycules, in person or online." },
-    { id: "groups", name: "Groups", price: "$60", text: "Ninety minutes, six to eight people, weekly for ten weeks. Identity on Thursdays, grief on the first Sunday of the month." },
-    { id: "workshops", name: "Workshops for teams", price: "From $900", text: "Half-day sessions for workplaces and schools on burnout, boundaries and inclusive care." }
+    { id: "clarity", name: "Klarhet och kontext", text: "En överskådlig tidslinje och tydliga ingångar till olika texter." },
+    { id: "individual", name: "Personlig relevans", text: "Verktyg för att koppla berättelserna till dagens livsfrågor." },
+    { id: "reflection", name: "Trygg reflektion", text: "Strukturerade samtalsfrågor som uppmuntrar till öppenhet och respekt." },
+    { id: "exercises", name: "Praktiska övningar", text: "Enkla läsövningar och reflektioner som kan testas hemma." }
   ] }
 ];
 
-const questions = [
-  { id: "faq", label: "Questions", items: [
-    { id: "start", name: "How do I start?", text: "Book a free fifteen-minute call. We talk about what you are looking for and match you with someone on the team." },
-    { id: "insurance", name: "Do you take insurance?", text: "We are in network with Aetna and Cigna, and give a receipt for out-of-network claims to everyone else." },
-    { id: "sliding", name: "Is there a sliding scale?", text: "Yes, a third of our hours cost between $60 and $120. Ask on your first call." },
-    { id: "online", name: "Can I do therapy online?", text: "Yes, anywhere in New York and New Jersey, on a private video link." },
-    { id: "who", name: "Who do you work with?", text: "Adults, couples and polycules, with a focus on queer, trans and BIPOC clients. Everyone is welcome." },
-    { id: "cancel", name: "What if I need to cancel?", text: "Cancel up to a day before at no cost. Later than that, the session is charged." }
+const questions_bibelkurs = [
+  { id: "faq", label: "Frågor & svar", items: [
+    { id: "start", name: "Hur anmäler man sig?", text: "Maila Christoffer Abrahamsson på christoffer.abrahamsson@svenskakyrkan.se. Ingen anmälan är bindande." },
+    { id: "cancel", name: "Är anmälan bindande?", text: "Nej, du behöver inte känna dig tvingad att komma om du anmält dig. Och skulle du känna att det inte är för dig så är det inga problem att hoppa av. Vi rekommenderar dock att du går ett par gånger innan du bestämmer dig." },
+    { id: "faith", name: "Måste man vara kristen för att få komma?", text: "Nej, du måste inte definiera dig som kristen för att få gå kursen. Det finns många anledningar att vilja bekanta sig med bibeln. Kom som du är. Alla är välkomna!" },
+    { id: "late", name: "25 januari har varit, får jag komma ändå?", text: "Kursen startar den 25 januari 2027. Skulle du vara sen med anmälan så är det inget att oroa sig för. Varje tillfälle är någolunda enskilld och du kan haka på mitt under terminen utan att du behöver känna att du halkar efter." },
+    { id: "commitment", name: "Måste jag gå varje gång?", text: "Nej, om du får andra planer en vecka är du såklart fri att hoppa över en vecka." },
+    { id: "material", name: "Vilket material använder ni?", text: "Vi kommer utgå ifrån material som Svenska Bibelsällskapet tagit fram. Se länken nedan för med information. Svenska Bibelsällskapet är de som varit med om att ta fram den nya översättningen." },
   ] }
 ];
 
@@ -169,21 +169,55 @@ export const siteContent: SiteContent = {
             size="page"
             title="Läs Nya Testamentet med oss!"
             lede="Välkommen på Bibelsällskapets bibelkurs om nya översättningen. Vi träffas måndagar med start 25 januari. Alla är välkomna oavsett tro eller tidigare kunskaper! "
-            action={ <TextLink href={ "/contact" }>Frågor och anmälan →</TextLink> }
+            // action={ <TextLink href={ "/contact" }>Frågor och anmälan →</TextLink> }
             media={ <Img photo={ h.nt26Bok } /> }
           />
-          {/* <MenuList groups={ sessions } note="Fees are per session. Ask about the sliding scale on your first call." /> */}
-          {/* <ValueColumns
-            title="Why people choose us"
-            values={ [
-              { id: "matched", title: "Matched, not assigned", text: <p>A first call with a real person, who matches you with the clinician who fits, not whoever has a gap.</p>, ground: PEACH },
-              { id: "affordable", title: "Within reach", text: <p>A third of our hours are on a sliding scale, and we are in network with Aetna and Cigna.</p>, ground: SAGE },
-              { id: "near", title: "Near and online", text: <p>A quiet room on Atlantic Avenue, or a private video link anywhere in New York and New Jersey.</p>, ground: BUTTER }
-            ] }
-          /> */}
+          {/* <MenuList groups={ sessions_bibelkurs } note="Fees are per session. Ask about the sliding scale on your first call." /> */}
           {/* <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="“I stopped rehearsing before each session”" media={ <Img photo={ h.trDiscuss } /> } action={ <span className="text-meta">Client, individual therapy</span> } /> */}
-          {/* <MenuList groups={ questions } /> */}
-          {/* <SplitBlock variant="full" ground={ SAGE } ink={ MOSS } text="Not sure where to start?" media={ <Img photo={ h.trSmile } /> } action={ <TextLink href={ "/contact" } underline="hover">Book a free first call →</TextLink> } /> */}
+          <MenuList groups={ questions_bibelkurs } />
+          <SplitBlock variant="full" ground={ "#072531" } ink={ OAT }
+            text="Ny bibelkurs i 6 delar"
+            byline="Utformat av Svenska Bibelsällskapet."
+            media={
+            <div className="absolute inset-0 flex items-center justify-center p-[2em]" style={ { background: "#072531" } }>
+              <iframe
+                className="aspect-video w-full"
+                src="https://www.youtube.com/embed/9dn5EGOvzwM?si=Tkk8EK-B3KcV-NIo&autoplay=1&mute=1&playsinline=1"
+                title="Ny bibelkurs i 6 delar"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerPolicy="strict-origin-when-cross-origin"
+                allowFullScreen
+              />
+            </div>
+            }
+            action={ <TextLink href={ "/contact" } underline="hover">Läs mer om materialet →</TextLink> }
+          />
+          <ValueColumns
+            title="Vad får du som deltagare?"
+            values={ [
+              { id: "clarity", title: "Klarhet och kontext", text: "En överskådlig tidslinje och tydliga ingångar till olika texter.", ground: PEACH },
+              { id: "individual", title: "Personlig relevans", text: "Verktyg för att koppla berättelserna till dagens livsfrågor.", ground: SAGE },
+              { id: "reflection", title: "Trygg reflektion", text: "Strukturerade samtalsfrågor som uppmuntrar till öppenhet och respekt.", ground: BUTTER },
+              { id: "exercises", title: "Praktiska övningar", text: "Enkla läsövningar och reflektioner som kan testas hemma.", ground: PEACH },
+            ] }
+          />
+          {/* <EmblemBand
+            title="Anmäl dig!"
+            lede="Skriv ett mail med namn och kontaktuppgifter till Christoffer Abrahamsson på christoffer.abrahamsson@svenskakyrkan.se. Ingen anmälan är bindande."
+            // action={ <TextLink href={ "/contact" }>Frågor och anmälan →</TextLink> }
+            ground={ OAT }
+            ink={ MOSS }
+          /> */}
+          <SplitBlock variant="full" ground={ OAT } ink={ MOSS }
+            text="Anmäl dig!"
+            byline={ <>
+              <p>Skriv ett mail med namn och kontaktuppgifter till Christoffer Abrahamsson. Ingen anmälan är bindande.</p>
+              <br/>
+              <TextLink className="inline" href="mailto:christoffer.abrahamsson@svenskakyrkan.se">christoffer.abrahamsson@svenskakyrkan.se</TextLink>
+            </> }
+            media={ <Img photo={ h.ChristofferAbrahamsson } /> }
+          />
         </>
       )
     },
@@ -224,10 +258,6 @@ export const siteContent: SiteContent = {
         <>
           <ContactDetails
             title="Hör av dig!"
-            // media={
-            //     <div className="mx-auto aspect-[400/480] w-full max-w-[30rem] rounded-[18px] p-[4em]" style={ { backgroundColor: MOSS, color: OAT } }><Doorway /></div>
-            // }
-            // media={ <Img photo={ h.bordGemenskap } /> }
             media={ <Img photo={ h.trLivingRoom } /> }
             rows={ [
               { id: "mail", label: "Mail", content: <><p>Vill du prata med en präst kan du höra av dig till Christoffer Abrahamsson på: <TextLink href="mailto:christoffer.abrahamsson@svenskakyrkan.se">christoffer.abrahamsson@svenskakyrkan.se</TextLink></p></> },
