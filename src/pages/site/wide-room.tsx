@@ -13,8 +13,8 @@ import { TeamGrid } from "@/components/team-grid/team-grid";
 import { ValueColumns } from "@/components/value-columns/value-columns";
 import { wideRoom } from "@/style-packs/wide-room";
 import { Reveal } from "@/lib/animations/reveal";
-import efsLogo from "@/assets/rosendal/partners/efs.asset.json";
-import svenskaKyrkanLogo from "@/assets/rosendal/partners/svenska-kyrkan.asset.json";
+import efsLogo from "@/assets/rosendal/partners/EFS_RGG.svg";
+import svenskaKyrkanLogo from "@/assets/rosendal/partners/svenska_kyrkan_logo_pos_RGB.svg";
 
 import { home as h } from "./media";
 import type { SiteContent } from "./types";
@@ -33,17 +33,17 @@ function ChurchAffiliation() {
         <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
           <div className="flex flex-col gap-6">
             <p className="m-0 text-meta">Vår kyrkliga gemenskap</p>
-            <h2 id="church-affiliation-heading" className="m-0 max-w-[18ch] text-h2">Med rötter i Svenska kyrkan och EFS</h2>
+            <h2 id="church-affiliation-heading" className="m-0 max-w-[18ch] text-h2">Svenska kyrkan och EFS</h2>
           </div>
           <div className="flex flex-col gap-6 lg:pt-12">
             <p className="m-0 text-large">Rosendalskyrkan har anknytning till både Svenska kyrkan och EFS. Med stöd från Svenska kyrkan i Gottsunda och Lötenkyrkan växer en kristen gemenskap fram här i Rosendal.</p>
             <p className="m-0">EFS är en missionsrörelse inom Svenska kyrkan. Vår anknytning till båda är en del av den gemenskap vi vill bygga – med utrymme för tro, frågor och livet tillsammans.</p>
             <div className="mt-4 grid gap-10 border-t border-current/20 pt-10 sm:grid-cols-2 sm:items-center">
               <a href="https://www.svenskakyrkan.se/" aria-label="Besök Svenska kyrkans webbplats" className="flex min-h-24 items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8">
-                <img src={ svenskaKyrkanLogo.url } alt="Svenska kyrkan" className="h-auto w-full max-w-[15rem]" />
+                <img src={ svenskaKyrkanLogo } alt="Svenska kyrkan" className="h-auto w-full max-w-[15rem]" />
               </a>
               <a href="https://www.efs.nu/" aria-label="Besök EFS webbplats" className="flex min-h-24 items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8">
-                <img src={ efsLogo.url } alt="EFS – en missionsrörelse i Svenska kyrkan" className="h-auto w-full max-w-[15rem]" />
+                <img src={ efsLogo } alt="EFS – en missionsrörelse i Svenska kyrkan" className="h-auto w-full max-w-[15rem]" />
               </a>
             </div>
           </div>
