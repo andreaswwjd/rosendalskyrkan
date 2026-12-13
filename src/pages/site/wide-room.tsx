@@ -33,8 +33,8 @@ const linked = ( list: TeamPerson[] ) => list.map( person => ( { ...person, href
 
 const quotes = [
   { id: "a", text: "”Denna gemenskap var verkligen ett Guds svar på bön för mig! ”", who: "NYINFLYTTAD I ROSENDAL" },
-  { id: "b", text: "”Första samlingen satt jag tyst. Nu ett halvår senare längtar jag till varje träff.”", who: "KRISTEN SEDAN 2 ÅR" },
-  { id: "c", text: "”Måndagskvällen är den veckoaktivitet jag aldrig flyttar.”", who: "MEDLEM, BIBELSTUDIEGRUPPEN" }
+  // { id: "b", text: "”Första samlingen satt jag tyst. Nu ett halvår senare längtar jag till varje träff.”", who: "KRISTEN SEDAN 2 ÅR" },
+  // { id: "c", text: "”Måndagskvällen är den veckoaktivitet jag aldrig flyttar.”", who: "MEDLEM, BIBELSTUDIEGRUPPEN" }
 ];
 
 const sessions_bibelkurs = [
