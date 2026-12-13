@@ -107,13 +107,15 @@ export function SupabaseDataProvider({ children }: { children: ReactNode }) {
       const mutation = useMutation({
         mutationFn: async (input: CreateContactMessageInput) => {
           // The database assigns the inbox owner; the client can't choose it.
-          const { error } = await supabase.from("contact_messages").insert({
-            name: input.name,
-            email: input.email,
-            subject: input.subject,
-            inquiry_type: input.inquiry_type,
-            message: input.message,
-            status: "new",
+          // Saves the message and emails the owner a notification.
+          const { error } = await supabase.functions.invoke("notify-contact", {
+            body: {
+              name: input.name,
+              email: input.email,
+              subject: input.subject,
+              inquiry_type: input.inquiry_type,
+              message: input.message,
+            },
           });
           if (error) throw error;
           return null;
