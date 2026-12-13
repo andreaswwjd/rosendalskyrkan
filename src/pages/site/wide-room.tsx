@@ -139,7 +139,6 @@ export const siteContent: SiteContent = {
         people={ linked( people.slice( 0, 4 ) ) }
       />
       <QuoteRow label="VAD BETYDER KYRKAN I ROSENDAL FÖR DIG?" size="display" quotes={ quotes } />
-      {/* <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="Besök oss" media={ <Img photo={ h.trArmchair } /> } action={ <TextLink href={ "/contact" } underline="hover">Torgny Segerstedts Allé 48 →</TextLink> } /> */}
     </>
   ),
   pages: {
