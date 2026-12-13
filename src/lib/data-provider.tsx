@@ -117,6 +117,15 @@ export function SupabaseDataProvider({ children }: { children: ReactNode }) {
               message: input.message,
             },
           });
+          // Old version where the submition is stored inside lovable signin.
+          // const { error } = await supabase.from("contact_messages").insert({
+          //   name: input.name,
+          //   email: input.email,
+          //   subject: input.subject,
+          //   inquiry_type: input.inquiry_type,
+          //   message: input.message,
+          //   status: "new",
+          // });
           if (error) throw error;
           return null;
         },
