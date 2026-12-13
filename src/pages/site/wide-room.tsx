@@ -40,10 +40,10 @@ function ChurchAffiliation() {
             <p className="m-0">EFS är en missionsrörelse inom Svenska kyrkan. Vår anknytning till båda är en del av den gemenskap vi vill bygga – med utrymme för tro, frågor och livet tillsammans.</p>
             <div className="mt-4 grid gap-10 border-t border-current/20 pt-10 sm:grid-cols-2 sm:items-center">
               <a href="https://www.svenskakyrkan.se/" aria-label="Besök Svenska kyrkans webbplats" className="flex min-h-24 items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8">
-                <img src={ svenskaKyrkanLogo } alt="Svenska kyrkan" className="h-auto w-full max-w-[15rem]" />
+                <img src={ svenskaKyrkanLogo } alt="Svenska kyrkan" className="h-16 w-auto max-w-full object-contain" />
               </a>
               <a href="https://www.efs.nu/" aria-label="Besök EFS webbplats" className="flex min-h-24 items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8">
-                <img src={ efsLogo } alt="EFS – en missionsrörelse i Svenska kyrkan" className="h-auto w-full max-w-[15rem]" />
+                <img src={ efsLogo } alt="EFS – en missionsrörelse i Svenska kyrkan" className="h-16 w-auto max-w-full object-contain" />
               </a>
             </div>
           </div>
