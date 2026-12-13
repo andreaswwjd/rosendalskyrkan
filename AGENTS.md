@@ -15,3 +15,4 @@ A small therapy practice's site: the care team with a bio for each therapist, wa
 - Type comes from the pack's seven styles: `text-h1` to `text-h4`, `text-large`, body, `text-small`. Never set a font size or a font family in a component.
 - Keep every page's single h1, and words people can read in its first screen.
 - New database tables go through a migration, not by editing `supabase/migrations/` by hand.
+- Keep the church-affiliation section shared between home and about in `src/pages/site/wide-room.tsx` so its wording and official logo assets stay consistent.
