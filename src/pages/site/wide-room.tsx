@@ -6,6 +6,7 @@ import { EmblemBand, Doorway } from "@/components/emblem-band/emblem-band";
 import { MenuList } from "@/components/menu-list/menu-list";
 import { QuoteRow } from "@/components/quote-row/quote-row";
 import { SplitBlock } from "@/components/split-block/split-block";
+import { RosendalLogo } from "@/components/site-header/site-header";
 import { StatementSection } from "@/components/statement-section/statement-section";
 import type { TeamPerson } from "@/components/team-grid/team-grid";
 import { TeamGrid } from "@/components/team-grid/team-grid";
@@ -73,7 +74,7 @@ export const siteContent: SiteContent = {
   layout: "margin",
   header: {
     name: "Rosendalskyrkan",
-    logo: h.logoColor.src,
+    logo: <RosendalLogo />,
     home: "/",
     start: [
       { label: "Om oss", href: "/about" },

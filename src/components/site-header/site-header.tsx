@@ -1,5 +1,6 @@
 import '@/styles/site-grid.css';
 import './menu-sheet.css';
+import logoSvg from '@/assets/rosendal/logo/logo_color.svg?raw';
 
 import type { CSSProperties, ReactNode } from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
@@ -18,7 +19,7 @@ export interface SiteHeaderLink {
 
 export interface SiteHeaderProps {
   name: string;
-  logo?: string;
+  logo?: ReactNode;
   home?: string;
   start?: SiteHeaderLink[];
   end?: SiteHeaderLink[];
@@ -30,7 +31,11 @@ export interface SiteHeaderProps {
   className?: string;
 }
 
-function BrandLink( { name, logo, home, centered = false }: { name: string; logo?: string; home: string; centered?: boolean } ) {
+export function RosendalLogo() {
+  return <span aria-hidden="true" className="block [&>svg]:block [&>svg]:!h-7 [&>svg]:!w-auto [&>svg]:max-w-[42vw] sm:[&>svg]:!h-9" dangerouslySetInnerHTML={ { __html: logoSvg } } />;
+}
+
+function BrandLink( { name, logo, home, centered = false }: { name: string; logo?: ReactNode; home: string; centered?: boolean } ) {
   return (
     <TextLink
       href={ home }
@@ -39,11 +44,11 @@ function BrandLink( { name, logo, home, centered = false }: { name: string; logo
       className={ cn(
         'shrink-0 whitespace-nowrap',
         centered && 'lg:absolute lg:left-1/2 lg:-translate-x-1/2',
-        logo ? 'border-0 bg-background px-2 py-1 hover:opacity-80' :
+        logo ? 'border-0 px-2 py-1 hover:opacity-80' :
           'type-brand text-small [font-family:var(--font-heading)] [font-weight:var(--font-heading-weight)]'
       ) }
     >
-      { logo ? <img src={ logo } alt="" className="block h-7 w-auto max-w-[42vw] object-contain sm:h-9" /> : name }
+      { typeof logo === 'string' ? <img src={ logo } alt="" className="block h-7 w-auto max-w-[42vw] object-contain sm:h-9" /> : logo || name }
     </TextLink>
   );
 }
