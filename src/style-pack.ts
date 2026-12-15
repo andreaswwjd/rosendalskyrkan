@@ -22,6 +22,9 @@ export interface StylePack {
     border: string;
     input: string;
     ring: string;
+    programBibelkurs?: string;
+    programAktenskapskurs?: string;
+    programGudstjanst?: string;
     sidebar?: string;
     sidebarForeground?: string;
     sidebarPrimary?: string;

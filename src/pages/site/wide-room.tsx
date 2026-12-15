@@ -5,6 +5,7 @@ import { ContactDetailsForm } from "@/components/contact-details/contact-details
 import { EmblemBand, Doorway } from "@/components/emblem-band/emblem-band";
 import { MenuList } from "@/components/menu-list/menu-list";
 import { QuoteRow } from "@/components/quote-row/quote-row";
+import { ProgramList, ProgramCondenced } from "@/components/program-list/program-list";
 import { SplitBlock } from "@/components/split-block/split-block";
 import { RosendalLogo } from "@/components/site-header/site-header";
 import { StatementSection } from "@/components/statement-section/statement-section";
@@ -19,6 +20,7 @@ import svenskaKyrkanLogo from "@/assets/rosendal/partners/svenska_kyrkan_logo_po
 import { home as h } from "./media";
 import type { SiteContent } from "./types";
 import { Img } from "./parts";
+import { programEvents } from "./program-events";
 
 const MOSS = "#263a2e";
 const OAT = "#f4eee4";
@@ -109,6 +111,7 @@ export const siteContent: SiteContent = {
     start: [
       { label: "Om oss", href: "/about" },
       // { label: "Kontaktpersoner", href: "/team" },
+      // { label: "Program", href: "/program" },
       { label: "Bibelkurs", href: "/bibelkurs" },
     ],
     end: [
@@ -149,6 +152,7 @@ export const siteContent: SiteContent = {
         lede="Är du nyfiken på kristen tro, eller har du nyss upptäckt en tro? Då är du extra välkommen. Hos oss är vi många som funnit en tro i vuxen ålder och vi vill att du också ska trivas med oss."
         links={ [ { label: "Hör av dig på WhatsApp", href: "https://chat.whatsapp.com/H6rtCHlXhSy8Y2xgOI8Q7Y?mode=gi_t"}, { label: "Läs bibeln med oss", href: "/bibelkurs" } ] }
       />
+      {/* <ProgramCondenced title="Händer i veckan" events={ programEvents } /> */}
       <SplitBlock variant="full" ground={ PEACH } ink={ MOSS } text="Bibelkurs"
         byline={ <p>Välkommen på Bibelsällskapets bibelkurs om nya översättningen. Startdatum 25 januari 2027. </p> }
         action={ <TextLink href={ "/bibelkurs" } underline="hover">Läs mer och anmäl dig →</TextLink> }
@@ -312,7 +316,21 @@ export const siteContent: SiteContent = {
           {/* <MenuList groups={ fees } note="We are in network with Aetna and Cigna. Everyone else gets a receipt for out-of-network claims." /> */}
         </>
       )
-    }
+    },
+    // program: {
+    //   title: "Program",
+    //   content: (
+    //     <>
+    //       <BreathingHero
+    //         size="page"
+    //         title="Program"
+    //         lede="Träffar för gemenskap, bibelläsning och samtal i Rosendal."
+    //         media={ <Img photo={ h.bordGemenskap } /> }
+    //       />
+    //       <ProgramList events={ programEvents } />
+    //     </>
+    //   )
+    // }
   }
 };
 

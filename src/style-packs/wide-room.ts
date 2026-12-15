@@ -28,7 +28,10 @@ export const wideRoom: SitePack = {
     "destructiveForeground": "#f4eee4",
     "border": "color-mix(in srgb, #263a2e 22%, transparent)",
     "input": "color-mix(in srgb, #263a2e 30%, transparent)",
-    "ring": "#263a2e"
+    "ring": "#263a2e",
+    "programBibelkurs": "#cdd8c1",
+    "programAktenskapskurs": "#cdd8c1",
+    "programGudstjanst": "#ead9a0"
   },
   "font": {
     "heading": { "family": "Coconat", "url": null },
