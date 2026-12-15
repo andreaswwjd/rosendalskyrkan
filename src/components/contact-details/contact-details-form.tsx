@@ -18,42 +18,42 @@ export interface ContactDetailsFormProps {
 }
 
 const BASIC: Field[] = [
-  { name: 'name', label: 'Your name', type: 'text', autoComplete: 'name', required: true },
-  { name: 'email', label: 'Your email', type: 'email', autoComplete: 'email', required: true },
-  { name: 'message', label: 'Your message', type: 'textarea', autoComplete: 'off', required: true }
+  { name: 'name', label: 'Ditt namn', type: 'text', autoComplete: 'name', required: true },
+  { name: 'email', label: 'Din e-postadress', type: 'email', autoComplete: 'email', required: true },
+  { name: 'message', label: 'Ditt meddelande', type: 'textarea', autoComplete: 'off', required: true }
 ];
 
 const EVENT: Field[] = [
-  { name: 'name', label: 'Your name', type: 'text', autoComplete: 'name', required: true },
-  { name: 'email', label: 'Your email', type: 'email', autoComplete: 'email', required: true },
-  { name: 'phone', label: 'Phone number', type: 'tel', autoComplete: 'tel', required: false },
-  { name: 'place', label: 'Where is the event?', type: 'text', autoComplete: 'off', required: true },
-  { name: 'guests', label: 'How many guests, roughly?', type: 'number', autoComplete: 'off', required: true },
-  { name: 'when', label: 'Date and time', type: 'text', autoComplete: 'off', required: true },
-  { name: 'kind', label: 'What kind of event?', type: 'text', autoComplete: 'off', required: false },
-  { name: 'message', label: 'Anything else', type: 'textarea', autoComplete: 'off', required: false }
+  { name: 'name', label: 'Ditt namn', type: 'text', autoComplete: 'name', required: true },
+  { name: 'email', label: 'Din e-postadress', type: 'email', autoComplete: 'email', required: true },
+  { name: 'phone', label: 'Telefonnummer', type: 'tel', autoComplete: 'tel', required: false },
+  { name: 'place', label: 'Var äger evenemanget rum?', type: 'text', autoComplete: 'off', required: true },
+  { name: 'guests', label: 'Ungefär hur många gäster?', type: 'number', autoComplete: 'off', required: true },
+  { name: 'when', label: 'Datum och tid', type: 'text', autoComplete: 'off', required: true },
+  { name: 'kind', label: 'Vilken typ av evenemang?', type: 'text', autoComplete: 'off', required: false },
+  { name: 'message', label: 'Övrig information', type: 'textarea', autoComplete: 'off', required: false }
 ];
 
 const EMPTY: Values = { name: '', email: '', phone: '', place: '', guests: '', when: '', kind: '', message: '' };
 
 const MISSING: Record<FieldName, string> = {
-  name: 'Please enter your name.',
-  email: 'Please enter your email address.',
-  phone: 'Please enter a phone number.',
-  place: 'Please tell us where the event is.',
-  guests: 'Please tell us roughly how many guests.',
-  when: 'Please tell us the date and time.',
-  kind: 'Please tell us what kind of event it is.',
-  message: 'Please enter a message.'
+  name: 'Ange ditt namn.',
+  email: 'Ange din e-postadress.',
+  phone: 'Ange ett telefonnummer.',
+  place: 'Ange var evenemanget äger rum.',
+  guests: 'Ange ungefär hur många gäster som kommer.',
+  when: 'Ange datum och tid.',
+  kind: 'Ange vilken typ av evenemang det gäller.',
+  message: 'Skriv ett meddelande.'
 };
 
 function eventMessage( values: Values ): string {
   const lines = [
-    `Where: ${ values.place.trim() }`,
-    `Guests: ${ values.guests.trim() }`,
-    `When: ${ values.when.trim() }`,
-    values.kind.trim() && `Kind of event: ${ values.kind.trim() }`,
-    values.phone.trim() && `Phone: ${ values.phone.trim() }`
+    `Plats: ${ values.place.trim() }`,
+    `Gäster: ${ values.guests.trim() }`,
+    `Datum och tid: ${ values.when.trim() }`,
+    values.kind.trim() && `Typ av evenemang: ${ values.kind.trim() }`,
+    values.phone.trim() && `Telefon: ${ values.phone.trim() }`
   ].filter( Boolean );
   return values.message.trim() ? `${ lines.join( '\n' ) }\n\n${ values.message.trim() }` : lines.join( '\n' );
 }
@@ -68,13 +68,13 @@ function errorsOf( fields: Field[], values: Values ): Partial<Record<FieldName, 
     }
   }
   if ( !errors.email && ( !EMAIL.test( values.email.trim() ) || values.email.trim().length > 320 ) ) {
-    errors.email = 'Please enter a valid email address.';
+    errors.email = 'Ange en giltig e-postadress.';
   }
   if ( !errors.name && values.name.trim().length > 200 ) {
-    errors.name = 'Please keep your name under 200 characters.';
+    errors.name = 'Namnet får vara högst 200 tecken långt.';
   }
   if ( !errors.message && values.message.trim().length > 8000 ) {
-    errors.message = 'Please keep your message under 8,000 characters.';
+    errors.message = 'Meddelandet får vara högst 8 000 tecken långt.';
   }
   return errors;
 }
@@ -119,7 +119,7 @@ export function ContactDetailsForm( { subject = 'General', inquiryType = 'Genera
   }, [ fields, inquiryType, list, onSent, send, subject, values ] );
 
   if ( sent ) {
-    return <p className={ cn( 'm-0', className ) } role="status">Thanks — your message is on its way.</p>;
+    return <p className={ cn( 'm-0', className ) } role="status">Tack! Ditt meddelande har skickats.</p>;
   }
 
   return (
@@ -149,7 +149,7 @@ export function ContactDetailsForm( { subject = 'General', inquiryType = 'Genera
       } ) }
       <div className="mt-[7px]">
         <button type="submit" disabled={ isPending } className="m-0 cursor-pointer border-0 border-b border-current bg-transparent p-0 text-inherit disabled:opacity-50">
-          { isPending ? 'Sending…' : 'Send' }
+          { isPending ? 'Skickar…' : 'Skicka' }
         </button>
       </div>
     </form>

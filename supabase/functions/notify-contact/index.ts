@@ -3,7 +3,7 @@ import { createClient } from 'npm:@supabase/supabase-js@2'
 import { z } from 'npm:zod@3'
 
 // Where new contact-form notifications are sent.
-const NOTIFY_TO = 'andreas.wwjd@gmail.com'
+const NOTIFY_TO = 'hej@rosendalskyrkan.se'
 const GATEWAY_URL = 'https://connector-gateway.lovable.dev/resend'
 
 const Body = z.object({
