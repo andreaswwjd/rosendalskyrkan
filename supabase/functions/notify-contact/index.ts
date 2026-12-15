@@ -1,18 +1,49 @@
 import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
-import { z } from 'npm:zod@3'
 
 // Where new contact-form notifications are sent.
 const NOTIFY_TO = 'hej@rosendalskyrkan.se'
 const GATEWAY_URL = 'https://connector-gateway.lovable.dev/resend'
 
-const Body = z.object({
-  name: z.string().trim().min(1).max(200),
-  email: z.string().trim().email().max(255),
-  subject: z.string().trim().max(300).optional().nullable(),
-  inquiry_type: z.string().trim().max(100).optional().nullable(),
-  message: z.string().trim().min(1).max(5000),
-})
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+
+interface Body {
+  name: string
+  email: string
+  subject: string | null
+  inquiry_type: string | null
+  message: string
+}
+
+type Parsed = { ok: true; data: Body } | { ok: false; errors: Record<string, string> }
+
+const text = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
+
+function parseBody(raw: unknown): Parsed {
+  const o = (raw ?? {}) as Record<string, unknown>
+  const errors: Record<string, string> = {}
+
+  const name = text(o.name)
+  const email = text(o.email)
+  const message = text(o.message)
+  const subject = o.subject == null ? null : text(o.subject)
+  const inquiry_type = o.inquiry_type == null ? null : text(o.inquiry_type)
+
+  if (!name) errors.name = 'Name is required.'
+  else if (name.length > 200) errors.name = 'Name must be 200 characters or fewer.'
+
+  if (!email) errors.email = 'Email is required.'
+  else if (!EMAIL.test(email) || email.length > 255) errors.email = 'Enter a valid email address.'
+
+  if (!message) errors.message = 'Message is required.'
+  else if (message.length > 5000) errors.message = 'Message must be 5000 characters or fewer.'
+
+  if (subject !== null && subject.length > 300) errors.subject = 'Subject must be 300 characters or fewer.'
+  if (inquiry_type !== null && inquiry_type.length > 100) errors.inquiry_type = 'Inquiry type must be 100 characters or fewer.'
+
+  if (Object.keys(errors).length) return { ok: false, errors }
+  return { ok: true, data: { name, email, subject, inquiry_type, message } }
+}
 
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]!))
@@ -22,8 +53,8 @@ Deno.serve(async (req) => {
   const json = (b: unknown, status = 200) =>
     new Response(JSON.stringify(b), { status, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
   try {
-    const parsed = Body.safeParse(await req.json())
-    if (!parsed.success) return json({ error: parsed.error.flatten().fieldErrors }, 400)
+    const parsed = parseBody(await req.json())
+    if (!parsed.ok) return json({ error: parsed.errors }, 400)
     const m = parsed.data
 
     // Save the message first; the email is only sent for a real stored submission.
