@@ -22,6 +22,7 @@ import kyrkorumPhoto from "@/assets/rosendal/kyrkorum.png";
 import kyrkaPhoto from "@/assets/rosendal/kyrka.png";
 import bordGemenskapPhoto from "@/assets/rosendal/bord_gemenskap.png";
 import cafePhoto from "@/assets/rosendal/cafe.png";
+import cafeScetchPhoto from "@/assets/rosendal/cafe_bw.png";
 import nt26BokPhoto from "@/assets/rosendal/nt26_bok.png";
 import oblatPhoto from "@/assets/rosendal/oblat.png";
 import logoBlackPhote from "@/assets/rosendal/logo/logo_black.png";
@@ -62,6 +63,7 @@ export const home = {
   kyrka: { src: kyrkaPhoto, alt: "A modern looking church" },
   bordGemenskap: { src: bordGemenskapPhoto, alt: "Two people talking over coffee at a table" },
   cafe: { src: cafePhoto, alt: "Three people discussing open Bibles around a café table" },
+  cafeScetch: { src: cafeScetchPhoto, alt: "Three people discussing open Bibles around a café table" },
   nt26Bok: { src: nt26BokPhoto, alt: "A hand holding a red New Testament book" },
   oblat: { src: oblatPhoto, alt: "A person holding a communion wafer above a bowl of wafers" },
   ChristofferAbrahamsson: { src: ChristofferAbrahamssonPhoto, alt: "Christoffer Abrahamsson, präst i Lötenkyrkan" },

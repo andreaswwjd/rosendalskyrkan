@@ -67,7 +67,7 @@ function PersonCard( { person, order, onOpen, inline, bookHref }: { person: Team
           <span className="text-meta">{ person.role }</span>
           <h3 className="m-0 text-h4"><Name person={ person } /></h3>
           <div className="flex flex-col gap-3 [&_p]:m-0">{ person.bio }</div>
-          { bookHref && <TextLink href={ bookHref } className="self-start">Book a call with { person.name.split( ' ' )[0] } →</TextLink> }
+          { bookHref && <TextLink href={ bookHref } className="self-start">Ta kontakt med { person.name.split( ' ' )[0] } →</TextLink> }
         </div>
       </Reveal>
     );

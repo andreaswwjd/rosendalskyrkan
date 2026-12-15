@@ -13,7 +13,7 @@
 .breathing-hero-media {
   min-block-size: 62svh;
   margin-inline: var( --grid-margin );
-  border-radius: 18px;
+  border-radius:  18px 18px 0 0;
   overflow: hidden;
 }
 
@@ -37,7 +37,7 @@
   .breathing-hero-media {
     min-block-size: 0;
     margin: 0;
-    border-radius: 0 0 0 28px;
+    border-radius:  28px 28px 0 0;
   }
 
   .breathing-hero-circle {

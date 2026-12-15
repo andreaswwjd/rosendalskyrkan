@@ -38,7 +38,7 @@ function ChurchAffiliation() {
           <div className="flex flex-col gap-6 lg:pt-12">
             <p className="m-0 text-large">Rosendalskyrkan har anknytning till både Svenska kyrkan och EFS. Med stöd från Svenska kyrkan i Gottsunda och Lötenkyrkan växer en kristen gemenskap fram här i Rosendal.</p>
             <p className="m-0">EFS är en missionsrörelse inom Svenska kyrkan. Vår anknytning till båda är en del av den gemenskap vi vill bygga – med utrymme för tro, frågor och livet tillsammans.</p>
-            <div className="mt-4 grid gap-10 border-t border-current/20 pt-10 sm:grid-cols-2 sm:items-center">
+            <div className="mt-4 grid gap-10 border-t border-current/20 pt-10 grid-cols-2">
               <a href="https://www.svenskakyrkan.se/" aria-label="Besök Svenska kyrkans webbplats" className="flex min-h-24 items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-8">
                 <img src={ svenskaKyrkanLogo } alt="Svenska kyrkan" className="h-16 w-auto max-w-full object-contain" />
               </a>
@@ -54,9 +54,9 @@ function ChurchAffiliation() {
 }
 
 const people: TeamPerson[] = [
-  { id: "david", name: "David Midhages", pronouns: "ledamot", role: "SITTER I ROSENDAL STYRELSE", tags: [ ], photo: <Img photo={ h.DavidMidhages } />, bio: <><p>Yrke och bakgrund: Han arbetar som BIM-samordnare, projektör inom husbyggnad och utbildningsledare. Han har tidigare studerat BIM och digital projektsamordning på Nackademin i Solna och arbetat på Tengbom.</p><p>Plats: Bor i Rosendal.</p></> },
-  { id: "christoffer", name: "Christoffer Abrahamsson", pronouns: "präst", role: "PRÄST, LÖTENKYRKAN", tags: [ ], photo: <Img photo={ h.ChristofferAbrahamsson } />, bio: <><p>Christoffer Abrahamsson är en svensk präst och författare som tjänstgör i Lötenkyrkan i Uppsala. Han är verksam inom Svenska kyrkan och EFS (Gamla Uppsala församling) och är bland annat uppmärksammad för sina böcker om andlighet och skärmfrihet.</p></> },
-  { id: "stefan", name: "Stefan Holmström", pronouns: "präst", role: "PENSIONÄR, EFS", tags: [  ], photo: <Img photo={ h.StefanHolmstrom } />, bio: <><p>Karl Stefan Holmström, född 25 september 1952 i Resteröds församling, är en svensk präst i Svenska kyrkan som är mest känd för sin tid som missionsföreståndare för Evangeliska fosterlandsstiftelsen (EFS) mellan 2009 och 2017.</p></> },
+  { id: "christoffer", name: "Christoffer Abrahamsson", pronouns: "präst", role: "PRÄST, LÖTENKYRKAN", tags: [ ], photo: <Img photo={ h.ChristofferAbrahamsson } />, bio: <><p>Övergripande ansvar för arbetet i och genom Rosendalskyrkan.</p></> },
+  { id: "stefan", name: "Stefan Holmström", pronouns: "präst", role: "PENSIONÄR, EFS", tags: [  ], photo: <Img photo={ h.StefanHolmstrom } />, bio: <><p>Varit med i uppstarten av den kristna gemenskapen i Rosendal.</p></> },
+  { id: "david", name: "David Midhages", pronouns: "kontaktperson", role: "", tags: [ ], photo: <Img photo={ h.DavidMidhages } />, bio: <><p>Bor i Rosendal och varit med i uppstarten av den kristna gemenskapen i Rosendal.</p><p>Plats: Bor i Rosendal.</p></> },
   // { id: "marcus", name: "Marcus Apelthun", pronouns: "präst", role: "PRÄST, LÖTENKYRKAN", tags: [  ], photo: <Img photo={ h.MarcusApelthun } />, bio: <><p></p></> },
 ];
 
@@ -108,7 +108,7 @@ export const siteContent: SiteContent = {
     home: "/",
     start: [
       { label: "Om oss", href: "/about" },
-      // { label: "Ledning", href: "/team" },
+      // { label: "Kontaktpersoner", href: "/team" },
       { label: "Bibelkurs", href: "/bibelkurs" },
     ],
     end: [
@@ -121,6 +121,7 @@ export const siteContent: SiteContent = {
       className="em"
       lede="Dela livet, erfarenheter och tron tillsammans, i Rosendal, varje vecka. "
       action={ <span className="flex flex-wrap gap-x-6 gap-y-2"><TextLink href={ "/about" }>Läs mer om Rosendalskyrkan →</TextLink></span> }
+      // media={ <></> }
       media={ <Img photo={ h.cafe } /> }
     />
   ),
@@ -148,7 +149,7 @@ export const siteContent: SiteContent = {
         links={ [ { label: "Hör av dig på WhatsApp", href: "/contact" }, { label: "Läs bibeln med oss", href: "/bibelkurs" } ] }
       />
       <SplitBlock variant="full" ground={ PEACH } ink={ MOSS } text="Bibelkurs"
-        byline={ <p>Välkommen på Bibelsällskapets bibelkurs om nya översättningen. </p> }
+        byline={ <p>Välkommen på Bibelsällskapets bibelkurs om nya översättningen. Startdatum 25 januari 2027. </p> }
         action={ <TextLink href={ "/bibelkurs" } underline="hover">Läs bibeln med oss →</TextLink> }
         media={ <Img photo={ h.nt26Bok } /> }
       />
@@ -158,14 +159,14 @@ export const siteContent: SiteContent = {
         action={ <><TextLink href={ "https://alphasverige.se/the-marriage-course/" } underline="hover">Vad är Äktenskapsalpha? →</TextLink> <br/> <TextLink href={ "/contact" } underline="hover">Kontakt →</TextLink></> }
       />
       <SplitBlock variant="full" ground={ BUTTER } ink={ MOSS } text="Bryta bröd tillsammans"
-        byline={ <p>Vår längtan är att så småningom kunna ha kvällsmässor och vardagskvälls-gudsjtjänster tillsammans. Mer info kommer.</p> }
+        byline={ <p>Vår längtan är att fira kvällsmässor och gudstjänster tillsammans. Förmodad uppstart vårterminen 2027.</p> }
         media={ <Img photo={ h.oblat } /> }
         action={ <TextLink href={ "/contact" } underline="hover">Prata med en av våra präster →</TextLink> }
       />
       <ChurchAffiliation />
       <TeamGrid
-        title="Ledningen"
-        intro="Med stöd från Lötenkyrkan och Svenska kyrkan i Gottsunda är visionen en kristen gudstjänstfirande gemenskap i Rosendal."
+        title="Kontaktpersoner"
+        intro="Kontakta gärna oss!”"
         action={ <TextLink href={ "/team" } underline="hover">Bekanta dig med oss →</TextLink> }
         people={ linked( people.slice( 0, 4 ) ) }
       />
@@ -174,18 +175,18 @@ export const siteContent: SiteContent = {
   ),
   pages: {
     team: {
-      title: "Ledning",
+      title: "Kontaktpersoner",
       content: (
         <>
         <BreathingHero
           size="page"
-          title="Möt några ur vår ledningsgrupp"
+          title="Kontaktpersoner"
           // lede=""
           // action={ <TextLink href={ "/contact" }>Ta kontakt →</TextLink> }
           media={ <Img photo={ h.trNotes } /> }
         />
         <TeamGrid
-          title="Ledningsgrupp"
+          title="Kontaktpersoner"
           intro="Kontakta gärna oss."
           people={ people }
           bios="inline"
@@ -280,7 +281,7 @@ export const siteContent: SiteContent = {
             ] }
           /> */}
           <ChurchAffiliation />
-          <TeamGrid title="Ledningen" people={ linked( people.slice( 0, 4 ) ) } />
+          <TeamGrid title="Kontaktpersoner" people={ linked( people.slice( 0, 4 ) ) } />
           <QuoteRow label="Vad betyder Rosendalskyrkan för dig?" size="display" quotes={ quotes } />
           {/* <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="Amara Okafor, founder" media={ <Img photo={ h.trAmara } /> } action={ <TextLink href={ "/team" } underline="hover">Meet the team →</TextLink> } /> */}
         </>
