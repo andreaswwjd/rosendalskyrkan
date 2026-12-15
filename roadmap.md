@@ -1,3 +1,3 @@
 # Aktuellt arbete
 
-- E-postaviseringar från hej@rosendalskyrkan.se: avsändaren är ändrad och driftsatt, men Resend avvisar mejlen tills rosendalskyrkan.se har verifierats i Rosendalskyrkans Resend-konto. Väntar på domänverifiering, därefter nytt leveranstest.
+- E-postaviseringar fungerar: skickas från hej@resend.rosendalskyrkan.se till hej@rosendalskyrkan.se. Väntar bara på bekräftelse att mottagaren ska vara kvar i hej@rosendalskyrkan.se.

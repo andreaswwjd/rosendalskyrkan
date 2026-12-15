@@ -77,7 +77,7 @@ Deno.serve(async (req) => {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${LOVABLE_API_KEY}`, 'X-Connection-Api-Key': RESEND_API_KEY },
       body: JSON.stringify({
-        from: 'RKG Kontaktformulär <hej@rosendalskyrkan.se>',
+        from: 'RKG Kontaktformulär <hej@resend.rosendalskyrkan.se>',
         to: [NOTIFY_TO], reply_to: m.email,
         subject: `Nytt meddelande: ${m.subject || m.name}`, html,
       }),
