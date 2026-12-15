@@ -122,7 +122,8 @@ export const siteContent: SiteContent = {
       lede="Dela livet, erfarenheter och tron tillsammans, i Rosendal, varje vecka. "
       action={ <span className="flex flex-wrap gap-x-6 gap-y-2"><TextLink href={ "/about" }>Läs mer om Rosendalskyrkan →</TextLink></span> }
       // media={ <></> }
-      media={ <Img photo={ h.cafe } /> }
+      // media={ <Img photo={ h.cafe } /> }
+      media={ <Img photo={ h.cafeEmpty } /> }
     />
   ),
   footer: {
@@ -155,7 +156,8 @@ export const siteContent: SiteContent = {
       />
       <SplitBlock variant="full" side="right" ground={ SAGE } ink={ MOSS } text="Äktenskapskurs"
         byline={ <p>Är du och din partner intresserad så gör en intresseanmälan så hoppas vi kunna starta igång detta i mån av intresse. </p> }
-        media={ <Img photo={ h.trCouple } /> }
+        // media={ <Img photo={ h.trCouple } /> }
+        media={ <Img photo={ h.aktenskap } /> }
         action={ <><TextLink href={ "https://alphasverige.se/the-marriage-course/" } underline="hover">Vad är Äktenskapsalpha? →</TextLink> <br/> <TextLink href={ "/contact" } underline="hover">Gör en intresseanmälan →</TextLink></> }
       />
       <SplitBlock variant="full" ground={ BUTTER } ink={ MOSS } text="Bryta bröd tillsammans"
@@ -166,9 +168,9 @@ export const siteContent: SiteContent = {
       <ChurchAffiliation />
       <TeamGrid
         title="Kontaktpersoner"
-        people={ linked( people.slice( 0, 4 ) ) }
+        people={ linked( people.slice( 0, 2 ) ) }
         bios="inline"
-        action={ <TextLink href={ "/team" } underline="hover">Kontakta gärna oss! →</TextLink> }
+        action={ <TextLink href={ "/contact" } underline="hover">Kontakta gärna oss! →</TextLink> }
       />
       <QuoteRow label="VAD BETYDER KYRKAN I ROSENDAL FÖR DIG?" size="display" quotes={ quotes } />
     </>
@@ -300,6 +302,12 @@ export const siteContent: SiteContent = {
               { id: "facebook", label: "Facebook", content: <p>Se också vår facebook grupp: <TextLink href="https://www.facebook.com/share/g/19gPwbZLhQ">Rosendalskyrkans facebook-grupp</TextLink></p> },
               { id: "call", label: "Kontaktformulär", content: <><p>Fyll i formuläret och berätta lite vem du är och vad du längtar efter så återkommer vi till dig så snart vi kan.</p><ContactDetailsForm subject="First call" /></> },
             ] }
+          />
+
+          <TeamGrid
+            title="Kontaktpersoner"
+            people={ linked( people ) }
+            bios="inline"
           />
           {/* <MenuList groups={ fees } note="We are in network with Aetna and Cigna. Everyone else gets a receipt for out-of-network claims." /> */}
         </>
