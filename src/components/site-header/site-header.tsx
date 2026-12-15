@@ -3,7 +3,8 @@ import './menu-sheet.css';
 import logoSvg from '@/assets/rosendal/logo/logo_color.svg?raw';
 
 import type { CSSProperties, ReactNode } from 'react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 
 import { cn } from '@/lib/utils';
 import { TextLink } from '../base/text-link';
@@ -44,7 +45,7 @@ function BrandLink( { name, logo, home, centered = false }: { name: string; logo
       className={ cn(
         'shrink-0 whitespace-nowrap',
         centered && 'lg:absolute lg:left-1/2 lg:-translate-x-1/2',
-        logo ? 'border-0 px-2 py-1 hover:opacity-80' :
+        logo ? '2 rounded p-20 px-2 py-1 hover:opacity-80' :
           'type-brand text-small [font-family:var(--font-heading)] [font-weight:var(--font-heading-weight)]'
       ) }
     >
@@ -55,10 +56,11 @@ function BrandLink( { name, logo, home, centered = false }: { name: string; logo
 
 function MenuSheet( { name, links, ground, foot, enter }: { name: string; links: SiteHeaderLink[]; ground: string; foot?: ReactNode; enter: 'fade' | 'wipe' } ) {
   const [ open, setOpen ] = useState( false );
+  const { key } = useLocation();
 
-  const onPick = useCallback( () => {
+  useEffect( () => {
     setOpen( false );
-  }, [] );
+  }, [ key ] );
 
   return (
     <Dialog open={ open } onOpenChange={ setOpen }>
@@ -67,17 +69,42 @@ function MenuSheet( { name, links, ground, foot, enter }: { name: string; links:
       </DialogTrigger>
       <DialogContent
         data-enter={ enter }
-        className="menu-sheet themed-type left-0 top-0 z-[110] flex h-svh w-screen max-w-none translate-x-0 translate-y-0 flex-col justify-between gap-10 overflow-y-auto rounded-none border-0 px-[var(--grid-margin)] pb-6 pt-5 text-foreground shadow-none data-[state=closed]:slide-out-to-left-0 data-[state=closed]:slide-out-to-top-0 data-[state=open]:slide-in-from-left-0 data-[state=open]:slide-in-from-top-0 data-[state=closed]:zoom-out-100 data-[state=open]:zoom-in-100 sm:rounded-none [&>button:last-child]:right-[var(--grid-margin)] [&>button:last-child]:top-5"
+        className="menu-sheet themed-type left-0 top-0 z-[110] flex h-svh w-screen max-w-none translate-x-0 translate-y-0 flex-col justify-between gap-10 overflow-y-auto rounded-none 2 rounded p-20 px-[var(--grid-margin)] pb-6 pt-5 text-foreground shadow-none data-[state=closed]:slide-out-to-left-0 data-[state=closed]:slide-out-to-top-0 data-[state=open]:slide-in-from-left-0 data-[state=open]:slide-in-from-top-0 data-[state=closed]:zoom-out-100 data-[state=open]:zoom-in-100 sm:rounded-none [&>button:last-child]:right-[var(--grid-margin)] [&>button:last-child]:top-5"
         style={ { backgroundColor: ground } }
       >
         <DialogTitle className="type-brand m-0 text-small [font-family:var(--font-body)]">{ name }</DialogTitle>
         <DialogDescription className="sr-only">Every page on the site</DialogDescription>
         <nav aria-label="Menu" className="flex flex-col items-center">
           { links.map( ( link, i ) => (
-            <TextLink key={ link.href } href={ link.href } underline="hover" onClick={ onPick } style={ { '--menu-i': i } as CSSProperties } className="menu-sheet-link type-heading text-h2 leading-[1.1]">{ link.label }</TextLink>
+            <TextLink key={ link.href } href={ link.href } underline="hover" style={ { '--menu-i': i } as CSSProperties } className="menu-sheet-link type-heading text-h2 leading-[1.1]">{ link.label }</TextLink>
           ) ) }
         </nav>
         <div className="menu-sheet-foot text-small">{ foot }</div>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function MobileMenu( { name, links }: { name: string; links: SiteHeaderLink[] } ) {
+  const [ open, setOpen ] = useState( false );
+  const { key } = useLocation();
+
+  useEffect( () => {
+    setOpen( false );
+  }, [ key ] );
+
+  return (
+    <Dialog open={ open } onOpenChange={ setOpen }>
+      <DialogTrigger asChild>
+        <Button variant="ghost" className="h-auto p-0 text-meta hover:bg-transparent hover:text-inherit lg:hidden">Menu</Button>
+      </DialogTrigger>
+      <DialogContent className="bg-background text-foreground">
+        <DialogTitle className="type-brand text-small [font-family:var(--font-heading)] [font-weight:var(--font-heading-weight)]">{ name }</DialogTitle>
+        <nav className="grid gap-4 pt-2 text-h2 [font-family:var(--font-heading)]" aria-label="Menu">
+          { links.map( link => (
+            <TextLink key={ link.href } href={ link.href } underline="hover" className="justify-self-start">{ link.label }</TextLink>
+          ) ) }
+        </nav>
       </DialogContent>
     </Dialog>
   );
@@ -184,19 +211,7 @@ export function SiteHeader( { name, logo, home = '/', start = [], end = [], over
           { end.map( link => <TextLink key={ link.href } href={ link.href } underline="hover">{ link.label }</TextLink> ) }
         </nav>
         { start.length > 0 && (
-          <Dialog>
-            <DialogTrigger asChild>
-              <Button variant="ghost" className="h-auto p-0 text-inherit hover:bg-transparent hover:text-inherit lg:hidden">Menu</Button>
-            </DialogTrigger>
-            <DialogContent className="bg-background text-foreground">
-              <DialogTitle className="type-brand text-small [font-family:var(--font-heading)] [font-weight:var(--font-heading-weight)]">{ name }</DialogTitle>
-              <nav className="grid gap-4 pt-2 text-h2 [font-family:var(--font-heading)]" aria-label="Menu">
-                { [ ...start, ...end ].map( link => (
-                  <TextLink key={ link.href } href={ link.href } underline="hover" className="justify-self-start">{ link.label }</TextLink>
-                ) ) }
-              </nav>
-            </DialogContent>
-          </Dialog>
+          <MobileMenu name={ name } links={ [ ...start, ...end ] } />
         ) }
       </div>
     </header>
