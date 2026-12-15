@@ -54,8 +54,8 @@ function ChurchAffiliation() {
 }
 
 const people: TeamPerson[] = [
-  { id: "christoffer", name: "Christoffer Abrahamsson", pronouns: "präst", role: "SAMARBETSKYRKOPRÄST, LÖTENKYRKAN", tags: [ ], photo: <Img photo={ h.ChristofferAbrahamsson } />, bio: <><p>Övergripande ansvar för arbetet i och genom Rosendalskyrkan.</p></> },
   { id: "stefan", name: "Stefan Holmström", pronouns: "präst", role: "PENSIONERAD PRÄST, EFS", tags: [  ], photo: <Img photo={ h.StefanHolmstrom } />, bio: <><p>Varit med i uppstarten av den kristna gemenskapen i Rosendal.</p></> },
+  { id: "christoffer", name: "Christoffer Abrahamsson", pronouns: "präst", role: "SAMARBETSKYRKOPRÄST, LÖTENKYRKAN", tags: [ ], photo: <Img photo={ h.ChristofferAbrahamsson } />, bio: <><p>Övergripande ansvar för arbetet i och genom Rosendalskyrkan.</p></> },
   { id: "david", name: "David Midhages", pronouns: "lokal kontaktperson", role: "BOENDE I ROSENDAL", tags: [ ], photo: <Img photo={ h.DavidMidhages } />, bio: <><p>Bor i Rosendal och varit med i uppstarten av den kristna gemenskapen i Rosendal.</p><p>Plats: Bor i Rosendal.</p></> },
   // { id: "marcus", name: "Marcus Apelthun", pronouns: "präst", role: "PRÄST, LÖTENKYRKAN", tags: [  ], photo: <Img photo={ h.MarcusApelthun } />, bio: <><p></p></> },
 ];
@@ -147,12 +147,12 @@ export const siteContent: SiteContent = {
         ink={ OAT }
         title="En liten gemenskap, med en öppen dörr"
         lede="Är du nyfiken på kristen tro, eller har du nyss upptäckt en tro? Då är du extra välkommen. Hos oss är vi många som funnit en tro i vuxen ålder och vi vill att du också ska trivas med oss."
-        links={ [ { label: "Hör av dig på WhatsApp", href: "/contact" }, { label: "Läs bibeln med oss", href: "/bibelkurs" } ] }
+        links={ [ { label: "Hör av dig på WhatsApp", href: "https://chat.whatsapp.com/H6rtCHlXhSy8Y2xgOI8Q7Y?mode=gi_t"}, { label: "Läs bibeln med oss", href: "/bibelkurs" } ] }
       />
       <SplitBlock variant="full" ground={ PEACH } ink={ MOSS } text="Bibelkurs"
         byline={ <p>Välkommen på Bibelsällskapets bibelkurs om nya översättningen. Startdatum 25 januari 2027. </p> }
         action={ <TextLink href={ "/bibelkurs" } underline="hover">Läs mer och anmäl dig →</TextLink> }
-        media={ <Img photo={ h.nt26Bok } /> }
+        media={ <Img photo={ h.nt26Reeding } /> }
       />
       <SplitBlock variant="full" side="right" ground={ SAGE } ink={ MOSS } text="Äktenskapskurs"
         byline={ <p>Är du och din partner intresserad så gör en intresseanmälan så hoppas vi kunna starta igång detta i mån av intresse. </p> }
@@ -206,7 +206,7 @@ export const siteContent: SiteContent = {
             title="Läs nya översättningen med oss!"
             lede="En ny översättning av nya testamentet är här och vi vill välkomna dig på bibelkurs om nya översättningen. Vi kommer utgå ifrån nytt material från Bibelsällskapet och träffas måndagar med start 25 januari. Alla är välkomna oavsett tro eller tidigare kunskaper! "
             // action={ <TextLink href={ "/contact" }>Frågor och anmälan →</TextLink> }
-            media={ <Img photo={ h.nt26Bok } /> }
+            media={ <Img photo={ h.nt26Reeding } /> }
           />
           {/* <MenuList groups={ sessions_bibelkurs } note="Fees are per session. Ask about the sliding scale on your first call." /> */}
           {/* <SplitBlock variant="full" side="right" ground={ PEACH } ink={ MOSS } text="“I stopped rehearsing before each session”" media={ <Img photo={ h.trDiscuss } /> } action={ <span className="text-meta">Client, individual therapy</span> } /> */}
@@ -295,7 +295,7 @@ export const siteContent: SiteContent = {
         <>
           <ContactDetails
             title="Hör av dig!"
-            media={ <Img photo={ h.trLivingRoom } /> }
+            media={ <Img photo={ h.contact } /> }
             rows={ [
               { id: "mail", label: "Mail", content: <><p>Vill du prata med en präst kan du höra av dig till Christoffer Abrahamsson på: <TextLink href="mailto:christoffer.abrahamsson@svenskakyrkan.se">christoffer.abrahamsson@svenskakyrkan.se</TextLink></p></> },
               { id: "whatsapp", label: "WhatsApp", content: <p>Du kan också gå in och ställa dina funderingar i vår frågechat: <TextLink href="https://chat.whatsapp.com/H6rtCHlXhSy8Y2xgOI8Q7Y?mode=gi_t">Rosendalskyrkans WhatsApp-frågechat</TextLink></p> },

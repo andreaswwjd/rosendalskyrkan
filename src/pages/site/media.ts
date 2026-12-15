@@ -26,7 +26,9 @@ import cafePhoto from "@/assets/rosendal/cafe.png";
 import cafeEmptyPhoto from "@/assets/rosendal/cafe_empty.png";
 import cafeScetchPhoto from "@/assets/rosendal/cafe_bw.png";
 import nt26BokPhoto from "@/assets/rosendal/nt26_bok.png";
+import nt26ReedingPhoto from "@/assets/rosendal/NT26.jpg";
 import oblatPhoto from "@/assets/rosendal/oblat.png";
+import contactPhoto from "@/assets/rosendal/contact2.jpg";
 import logoBlackPhote from "@/assets/rosendal/logo/logo_black.png";
 import logoColorPhote from "@/assets/rosendal/logo/logo_color.png";
 import ChristofferAbrahamssonPhoto from "@/assets/rosendal/ledning/Christoffer_Abrahamsson.jpg";
@@ -69,7 +71,9 @@ export const home = {
   cafeEmpty: { src: cafeEmptyPhoto, alt: "Open table where people has been discussing the Bibles around a café table" },
   cafeScetch: { src: cafeScetchPhoto, alt: "Three people discussing open Bibles around a café table" },
   nt26Bok: { src: nt26BokPhoto, alt: "A hand holding a red New Testament book" },
+  nt26Reeding: { src: nt26ReedingPhoto, alt: "A woman holding a red New Testament book" },
   oblat: { src: oblatPhoto, alt: "A person holding a communion wafer above a bowl of wafers" },
+  contact: { src: contactPhoto, alt: "Michelangelo's Adams Skapelse målad på en fasad på en byggnad" },
   ChristofferAbrahamsson: { src: ChristofferAbrahamssonPhoto, alt: "Christoffer Abrahamsson, präst i Lötenkyrkan" },
   StefanHolmstrom: { src: StefanHolmstromPhoto, alt: "Stefan Holmström, pensionerad präst" },
   DavidMidhages: { src: DavidMidhagesPhoto, alt: "David Midhages" },
