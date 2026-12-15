@@ -2,7 +2,7 @@ import { corsHeaders } from 'npm:@supabase/supabase-js@2/cors'
 import { createClient } from 'npm:@supabase/supabase-js@2'
 
 // Where new contact-form notifications are sent.
-const NOTIFY_TO = 'hej@rosendalskyrkan.se'
+const NOTIFY_TO = 'hej@resend.rosendalskyrkan.se'
 const GATEWAY_URL = 'https://connector-gateway.lovable.dev/resend'
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
