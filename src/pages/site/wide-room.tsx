@@ -54,9 +54,9 @@ function ChurchAffiliation() {
 }
 
 const people: TeamPerson[] = [
-  { id: "christoffer", name: "Christoffer Abrahamsson", pronouns: "präst", role: "PRÄST, LÖTENKYRKAN", tags: [ ], photo: <Img photo={ h.ChristofferAbrahamsson } />, bio: <><p>Övergripande ansvar för arbetet i och genom Rosendalskyrkan.</p></> },
-  { id: "stefan", name: "Stefan Holmström", pronouns: "präst", role: "PENSIONÄR, EFS", tags: [  ], photo: <Img photo={ h.StefanHolmstrom } />, bio: <><p>Varit med i uppstarten av den kristna gemenskapen i Rosendal.</p></> },
-  { id: "david", name: "David Midhages", pronouns: "kontaktperson", role: "", tags: [ ], photo: <Img photo={ h.DavidMidhages } />, bio: <><p>Bor i Rosendal och varit med i uppstarten av den kristna gemenskapen i Rosendal.</p><p>Plats: Bor i Rosendal.</p></> },
+  { id: "christoffer", name: "Christoffer Abrahamsson", pronouns: "präst", role: "SAMARBETSKYRKOPRÄST, LÖTENKYRKAN", tags: [ ], photo: <Img photo={ h.ChristofferAbrahamsson } />, bio: <><p>Övergripande ansvar för arbetet i och genom Rosendalskyrkan.</p></> },
+  { id: "stefan", name: "Stefan Holmström", pronouns: "präst", role: "PENSIONERAD PRÄST, EFS", tags: [  ], photo: <Img photo={ h.StefanHolmstrom } />, bio: <><p>Varit med i uppstarten av den kristna gemenskapen i Rosendal.</p></> },
+  { id: "david", name: "David Midhages", pronouns: "lokal kontaktperson", role: "BOENDE I ROSENDAL", tags: [ ], photo: <Img photo={ h.DavidMidhages } />, bio: <><p>Bor i Rosendal och varit med i uppstarten av den kristna gemenskapen i Rosendal.</p><p>Plats: Bor i Rosendal.</p></> },
   // { id: "marcus", name: "Marcus Apelthun", pronouns: "präst", role: "PRÄST, LÖTENKYRKAN", tags: [  ], photo: <Img photo={ h.MarcusApelthun } />, bio: <><p></p></> },
 ];
 
@@ -150,13 +150,13 @@ export const siteContent: SiteContent = {
       />
       <SplitBlock variant="full" ground={ PEACH } ink={ MOSS } text="Bibelkurs"
         byline={ <p>Välkommen på Bibelsällskapets bibelkurs om nya översättningen. Startdatum 25 januari 2027. </p> }
-        action={ <TextLink href={ "/bibelkurs" } underline="hover">Läs bibeln med oss →</TextLink> }
+        action={ <TextLink href={ "/bibelkurs" } underline="hover">Läs mer och anmäl dig →</TextLink> }
         media={ <Img photo={ h.nt26Bok } /> }
       />
       <SplitBlock variant="full" side="right" ground={ SAGE } ink={ MOSS } text="Äktenskapskurs"
         byline={ <p>Är du och din partner intresserad så gör en intresseanmälan så hoppas vi kunna starta igång detta i mån av intresse. </p> }
         media={ <Img photo={ h.trCouple } /> }
-        action={ <><TextLink href={ "https://alphasverige.se/the-marriage-course/" } underline="hover">Vad är Äktenskapsalpha? →</TextLink> <br/> <TextLink href={ "/contact" } underline="hover">Kontakt →</TextLink></> }
+        action={ <><TextLink href={ "https://alphasverige.se/the-marriage-course/" } underline="hover">Vad är Äktenskapsalpha? →</TextLink> <br/> <TextLink href={ "/contact" } underline="hover">Gör en intresseanmälan →</TextLink></> }
       />
       <SplitBlock variant="full" ground={ BUTTER } ink={ MOSS } text="Bryta bröd tillsammans"
         byline={ <p>Vår längtan är att fira kvällsmässor och gudstjänster tillsammans. Förmodad uppstart vårterminen 2027.</p> }
@@ -166,9 +166,9 @@ export const siteContent: SiteContent = {
       <ChurchAffiliation />
       <TeamGrid
         title="Kontaktpersoner"
-        intro="Kontakta gärna oss!”"
-        action={ <TextLink href={ "/team" } underline="hover">Bekanta dig med oss →</TextLink> }
         people={ linked( people.slice( 0, 4 ) ) }
+        bios="inline"
+        action={ <TextLink href={ "/team" } underline="hover">Kontakta gärna oss! →</TextLink> }
       />
       <QuoteRow label="VAD BETYDER KYRKAN I ROSENDAL FÖR DIG?" size="display" quotes={ quotes } />
     </>
