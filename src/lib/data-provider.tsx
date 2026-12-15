@@ -106,9 +106,19 @@ export function SupabaseDataProvider({ children }: { children: ReactNode }) {
     useCreateContactMessage: () => {
       const mutation = useMutation({
         mutationFn: async (input: CreateContactMessageInput) => {
+          // The submition is stored inside lovable signin.
+          const { error } = await supabase.from("contact_messages").insert({
+            name: input.name,
+            email: input.email,
+            subject: input.subject,
+            inquiry_type: input.inquiry_type,
+            message: input.message,
+            status: "new",
+          });
+          if (error) throw error;
           // The database assigns the inbox owner; the client can't choose it.
           // Saves the message and emails the owner a notification.
-          const { error } = await supabase.functions.invoke("notify-contact", {
+          const responseResend = await supabase.functions.invoke("notify-contact", {
             body: {
               name: input.name,
               email: input.email,
@@ -117,16 +127,7 @@ export function SupabaseDataProvider({ children }: { children: ReactNode }) {
               message: input.message,
             },
           });
-          // Old version where the submition is stored inside lovable signin.
-          // const { error } = await supabase.from("contact_messages").insert({
-          //   name: input.name,
-          //   email: input.email,
-          //   subject: input.subject,
-          //   inquiry_type: input.inquiry_type,
-          //   message: input.message,
-          //   status: "new",
-          // });
-          if (error) throw error;
+          if (responseResend.error) throw responseResend.error;
           return null;
         },
         onSuccess: () => {
