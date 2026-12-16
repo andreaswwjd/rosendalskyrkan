@@ -3,9 +3,9 @@ import type { SitePack } from "./types";
 export type { SitePack, Typeset, FontRole } from "./types";
 export { applySitePack } from "./apply";
 
-import { wideRoom } from "./wide-room";
+import { Rosendalskyrkan } from "./rosendalskyrkan";
 
-export const sitePacks: readonly SitePack[] = [wideRoom];
+export const sitePacks: readonly SitePack[] = [Rosendalskyrkan];
 
 export type SitePackName = (typeof sitePacks)[number]["label"];
 

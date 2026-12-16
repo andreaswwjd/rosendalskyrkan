@@ -4,9 +4,9 @@ A small therapy practice's site: the care team with a bio for each therapist, wa
 
 ## Where things are
 
-- Pages: `src/pages/site/wide-room.tsx` holds every page's content: home, /team, /offerings, /about, /contact. `src/pages/site/index.tsx` picks the page from the address.
+- Pages: `src/pages/site/rosendalskyrkan.tsx` holds every page's content: home, /team, /offerings, /about, /contact. `src/pages/site/index.tsx` picks the page from the address.
 - Photos: `src/pages/site/media.ts`, one entry per photo with its alt text.
-- Look: `src/style-packs/wide-room.ts` sets the colours, fonts and type sizes. Change them there, not in components.
+- Look: `src/style-packs/rosendalskyrkan.ts` sets the colours, fonts and type sizes. Change them there, not in components.
 - Sections: `breathing-hero`, `contact-details`, `emblem-band`, `menu-list`, `quote-row`, `site-footer`, `site-header`, `split-block`, `statement-section`, `team-grid`, `value-columns` in `src/components/`.
 - Contact form: saves to the `contact_messages` table; the admin pages read it.
 
@@ -15,4 +15,4 @@ A small therapy practice's site: the care team with a bio for each therapist, wa
 - Type comes from the pack's seven styles: `text-h1` to `text-h4`, `text-large`, body, `text-small`. Never set a font size or a font family in a component.
 - Keep every page's single h1, and words people can read in its first screen.
 - New database tables go through a migration, not by editing `supabase/migrations/` by hand.
-- Keep the church-affiliation section shared between home and about in `src/pages/site/wide-room.tsx` so its wording and official logo assets stay consistent.
+- Keep the church-affiliation section shared between home and about in `src/pages/site/rosendalskyrkan.tsx` so its wording and official logo assets stay consistent.

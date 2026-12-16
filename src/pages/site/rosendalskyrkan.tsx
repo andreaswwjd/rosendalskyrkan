@@ -12,7 +12,7 @@ import { StatementSection } from "@/components/statement-section/statement-secti
 import type { TeamPerson } from "@/components/team-grid/team-grid";
 import { TeamGrid } from "@/components/team-grid/team-grid";
 import { ValueColumns } from "@/components/value-columns/value-columns";
-import { wideRoom } from "@/style-packs/wide-room";
+import { Rosendalskyrkan } from "@/style-packs/rosendalskyrkan";
 import { Reveal } from "@/lib/animations/reveal";
 import efsLogo from "@/assets/rosendal/partners/EFS_RGG.svg";
 import svenskaKyrkanLogo from "@/assets/rosendal/partners/svenska_kyrkan_logo_pos_RGB.svg";
@@ -102,7 +102,7 @@ const fees = [
 export const siteContent: SiteContent = {
   name: "rosendalskyrkan",
   title: "Rosendalskyrkan",
-  pack: wideRoom,
+  pack: Rosendalskyrkan,
   layout: "margin",
   header: {
     name: "Rosendalskyrkan",

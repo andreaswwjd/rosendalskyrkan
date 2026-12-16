@@ -3,7 +3,7 @@ import { useLocation, useParams } from "react-router-dom";
 
 import NotFound from "@/pages/not-found";
 
-import { siteContent as site } from "./wide-room";
+import { siteContent as site } from "./rosendalskyrkan";
 import { SiteTemplate } from "./parts";
 
 export function SitePage() {
@@ -20,7 +20,7 @@ export function SitePage() {
     return <NotFound />;
   }
   return (
-    <SiteTemplate name="wide-room" pack={ site.pack }
+    <SiteTemplate name="rosendalskyrkan" pack={ site.pack }
       layout={ site.layout }
       header={ site.header }
       footer={ site.footer }

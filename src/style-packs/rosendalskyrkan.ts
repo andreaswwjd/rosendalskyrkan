@@ -1,6 +1,6 @@
 import type { SitePack } from "./types";
 
-export const wideRoom: SitePack = {
+export const Rosendalskyrkan: SitePack = {
   "label": "Wide Room",
   "previewColor": "#263a2e",
   "colors": [
@@ -60,4 +60,4 @@ export const wideRoom: SitePack = {
   "corners": "soft",
 };
 
-export default wideRoom;
+export default Rosendalskyrkan;

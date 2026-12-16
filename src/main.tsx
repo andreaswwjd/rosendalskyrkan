@@ -9,8 +9,8 @@ import "./styles/site-grid.css";
 import "./styles/layouts.css";
 
 import { applySitePack } from "./style-packs";
-import { wideRoom } from "./style-packs/wide-room";
-applySitePack(wideRoom);
+import { Rosendalskyrkan } from "./style-packs/rosendalskyrkan";
+applySitePack(Rosendalskyrkan);
 
 const theme = localStorage.getItem("theme") ?? "system";
 if (theme === "dark" || (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches)) {

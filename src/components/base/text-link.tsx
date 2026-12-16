@@ -17,7 +17,7 @@ export function TextLink( { href, underline = 'always', className, children, ...
       className={ cn(
         'h-auto rounded-none p-0 [font-family:inherit] [font-weight:inherit] text-[length:inherit] text-inherit',
         'whitespace-normal no-underline hover:no-underline',
-        'border-b border-current',
+        'border-b border-current text-nowrap',
         underline === 'hover' && 'border-transparent hover:border-current focus-visible:border-current',
         className
       ) }
