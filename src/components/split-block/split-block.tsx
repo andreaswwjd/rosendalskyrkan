@@ -26,7 +26,7 @@ function FullSplitBlock( { ground, media, side = 'left', text, byline, ink, acti
         <span aria-hidden="true" />
         <Reveal order={ 2 } className="flex flex-col gap-7">
           { text && <Reveal as="h2" variant="rise" className="m-0 text-h1 max-sm:text-h2">{ text }</Reveal> }
-          { byline && <Reveal as="p" variant="rise" className="text-left m-0 text-large max-w-[30ch]  px-[var(--grid-margin)] mx-auto">{ byline }</Reveal> }
+          { byline && <Reveal as="p" variant="rise" className="text-left m-0 text-large max-w-[30ch]  px-[var(--grid-margin-base)] mx-auto">{ byline }</Reveal> }
         </Reveal>
         { action ? <Reveal order={ 2 } variant="rise">{ action }</Reveal> : <span aria-hidden="true" /> }
       </div>

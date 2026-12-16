@@ -1,5 +1,6 @@
 :root {
-  --grid-margin: 1.25rem;
+  --grid-margin-base: 1.25rem;
+  --grid-margin: calc(var(--grid-margin-base) + max(0px, 100vw - var(--max-page-width)) * var(--page-padding-ratio, 0) / 2);
   --grid-gutter: 1.25rem;
   --grid-cols: 6;
   --col: calc( ( 100vw - 2 * var( --grid-margin ) - ( var( --grid-cols ) - 1 ) * var( --grid-gutter ) ) / var( --grid-cols ) + var( --grid-gutter ) );
@@ -9,7 +10,7 @@
 
 @media ( min-width: 1024px ) {
   :root {
-    --grid-margin: 1.875rem;
+    --grid-margin-base: 3.875rem;
     --grid-cols: 12;
   }
 }

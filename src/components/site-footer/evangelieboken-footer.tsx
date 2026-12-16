@@ -90,7 +90,7 @@ export function EvangeliebokenFooter({ contact, address, legal, social, copyrigh
   return (
     // <footer className={cn('bg-background text-foreground', className)}>
     <footer className={ cn( 'bg-foreground px-[var(--grid-margin)] pb-[30px] pt-[120px] text-background', className ) }>
-      <div className="bg-primary px-[var(--grid-margin)] py-16 text-primary-foreground lg:py-24">
+      <div className="bg-primary px-[var(--grid-margin-base)] py-16 text-primary-foreground lg:py-24">
         <div className="mx-auto max-w-[var(--max-page-width)]">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-current/25 pb-5 text-small">
             <p className="m-0">Kyrkoåret · nästa helgdag</p>

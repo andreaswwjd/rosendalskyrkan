@@ -28,6 +28,11 @@ export function SiteTemplate( { name, pack, header, footer, layout = "margin", c
   useLayoutEffect( () => {
     const root = document.documentElement;
     const before = root.getAttribute( "style" );
+    // CSS cannot consistently multiply a length by a percentage across browsers.
+    const pagePadding = Number.parseFloat( getComputedStyle( root ).getPropertyValue( "--page-padding" ) );
+    if ( Number.isFinite( pagePadding ) ) {
+      root.style.setProperty( "--page-padding-ratio", String( pagePadding / 100 ) );
+    }
     applySitePack( pack );
     return () => {
       if ( before === null ) {
