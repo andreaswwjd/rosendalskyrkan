@@ -29,7 +29,14 @@
   animation: breathing-hero-breath 8s ease-in-out infinite;
 }
 
-@media ( min-width: 1024px ) {
+@media ( min-width: 768px ) and ( orientation: portrait ) {
+  .breathing-hero-media {
+    min-block-size: 0;
+    aspect-ratio: 3 / 2;
+  }
+}
+
+@media ( min-width: 1024px ) and ( orientation: landscape ) {
   .breathing-hero {
     min-block-size: var( --hero-height );
   }

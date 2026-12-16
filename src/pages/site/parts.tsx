@@ -60,7 +60,7 @@ export function Img( { photo, style }: { photo: SitePhoto; style?: CSSProperties
 
 export function CoverPhoto( { photo, title, line, action, heading = "h1" }: { photo: SitePhoto; title: ReactNode; line?: ReactNode; action?: ReactNode; heading?: "h1" | "h2" } ) {
   return (
-    <div data-header="over-media" className="relative flex h-[80svh] flex-col justify-end overflow-hidden text-[#f5f1e8] md:h-svh">
+    <div data-header="over-media" className="relative flex h-[80svh] flex-col justify-end overflow-hidden text-[#f5f1e8] md:landscape:h-svh">
       <div className="absolute inset-0 [&>img]:h-full [&>img]:w-full [&>img]:object-cover">
         <Img photo={ photo } />
       </div>

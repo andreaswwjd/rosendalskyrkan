@@ -30,7 +30,7 @@ export function Doorway() {
 
 export function EmblemBand( { title, lede, links = [], ground, ink, className = '' }: EmblemBandProps ) {
   return (
-    <section data-header="solid" className={ cn( 'grid grid-cols-1 items-center gap-12 px-[var(--grid-margin)] py-20 lg:min-h-svh lg:grid-cols-2 lg:gap-[var(--grid-gutter)] lg:py-24', className ) } style={ { backgroundColor: ground, color: ink } }>
+    <section data-header="solid" className={ cn( 'grid grid-cols-1 items-center gap-12 px-[var(--grid-margin)] py-20 lg:grid-cols-2 lg:landscape:min-h-svh lg:gap-[var(--grid-gutter)] lg:py-24', className ) } style={ { backgroundColor: ground, color: ink } }>
       <div className="flex flex-col items-start gap-7">
         <Reveal as="h2" variant="rise" className="m-0 max-w-[16ch] text-h2">{ title }</Reveal>
         { lede && <Reveal as="p" order={ 1 } variant="rise" className="m-0 max-w-[36ch] text-large">{ lede }</Reveal> }
@@ -42,7 +42,7 @@ export function EmblemBand( { title, lede, links = [], ground, ink, className = 
           </Reveal>
         ) }
       </div>
-      <Reveal order={ 1 } className="mx-auto aspect-[400/480] w-full max-w-[30rem]">
+      <Reveal order={ 1 } className="mx-auto aspect-[400/480] w-full max-w-[30rem] md:portrait:max-w-[20rem]">
         <Doorway />
       </Reveal>
     </section>

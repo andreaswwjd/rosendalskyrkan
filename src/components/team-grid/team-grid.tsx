@@ -136,7 +136,7 @@ export function TeamGrid( { title, heading = 'h2', intro, action, filters, peopl
         </div>
       ) }
       <p className="sr-only" aria-live="polite">{ shown.length } { shown.length === 1 ? 'person' : 'people' }</p>
-      <ul className="m-0 grid list-none grid-cols-2 gap-x-[var(--grid-gutter)] gap-y-12 p-0 lg:grid-cols-4">
+      <ul className="m-0 grid list-none grid-cols-2 gap-x-[var(--grid-gutter)] gap-y-12 p-0 md:portrait:mx-auto md:portrait:max-w-[56rem] md:portrait:grid-cols-3 lg:landscape:grid-cols-4">
         { shown.map( ( p, i ) => <PersonCard key={ p.id } person={ p } order={ i } onOpen={ onOpen } inline={ bios === 'inline' } bookHref={ bookHref } /> ) }
       </ul>
       <Dialog open={ person !== undefined } onOpenChange={ onOpenChange }>

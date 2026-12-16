@@ -38,7 +38,7 @@ function Column( { items }: { items: MenuItem[] } ) {
             { item.price && <span className="text-h4">{ item.price }</span> }
             <span className="menu-plus text-h4 transition-transform duration-200 motion-reduce:transition-none" aria-hidden="true">+</span>
           </AccordionTrigger>
-          { item.text && <AccordionContent className="pb-5 text-[length:inherit]">{ item.text }</AccordionContent> }
+          { item.text && <AccordionContent className="pb-10 text-[length:inherit]">{ item.text }</AccordionContent> }
         </AccordionItem>
         </Reveal>
       ) ) }
